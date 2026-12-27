@@ -2,6 +2,11 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [1.1.1] - 2026-12-27 (Live Production CORS Fix for `ipl-ultimate-sigma.vercel.app`)
+### Fixed
+- Skipped calling `http://localhost:4000` from HTTPS production builds when `VITE_API_URL` is unset (`playerApi.ts`, `Match3DLaunchScreen.tsx`), eliminating the CORS console error and connecting immediately to Supabase Postgres.
+- Allowed comma-separated `CLIENT_ORIGIN` values (defaulting to local dev + `https://ipl-ultimate-sigma.vercel.app`) in `backend/src/config.ts`.
+
 ## [1.1.0] - 2026-12-27 (Live Supabase Player Reads, 12-Set Auction Reorder & Android Touch Controls)
 ### Added
 - Live **Supabase Postgres** public reads fallback inside `frontend/src/lib/playerApi.ts` (`Live Supabase Postgres` badge in `PlayerDatabaseScreen.tsx`) so deployed web clients read real seasons & 195 players directly from Supabase even when the Node backend is offline.

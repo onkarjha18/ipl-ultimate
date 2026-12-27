@@ -12,7 +12,10 @@ const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 export const config = {
   port: Number(process.env.PORT ?? 4000),
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  clientOrigin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173',
+  clientOrigin: (process.env.CLIENT_ORIGIN ?? 'http://localhost:5173,https://ipl-ultimate-sigma.vercel.app')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean),
   reconnectTimeoutSeconds: Math.max(
     15,
     Number(process.env.RECONNECT_TIMEOUT_SECONDS ?? 60)

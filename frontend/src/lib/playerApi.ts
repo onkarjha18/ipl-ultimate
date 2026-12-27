@@ -45,18 +45,31 @@ function getOfflinePlayers(seasonId: string): PlayerRecord[] {
   }));
 }
 
+const hasRemoteBackendUrl = Boolean(
+  import.meta.env.VITE_API_URL?.trim() &&
+    !import.meta.env.VITE_API_URL.includes('localhost')
+);
+
+function shouldTryLocalBackend(): boolean {
+  if (hasRemoteBackendUrl) return true;
+  if (typeof window === 'undefined') return true;
+  return window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+}
+
 export async function fetchSeasonsWithFallback(): Promise<{
   seasons: SeasonRecord[];
   source: 'server' | 'supabase' | 'offline';
 }> {
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/seasons`);
-    if (res.ok) {
-      const data = (await res.json()) as { seasons: SeasonRecord[] };
-      return { seasons: data.seasons, source: 'server' };
+  if (shouldTryLocalBackend()) {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/seasons`);
+      if (res.ok) {
+        const data = (await res.json()) as { seasons: SeasonRecord[] };
+        return { seasons: data.seasons, source: 'server' };
+      }
+    } catch {
+      // Fall back to live Supabase Postgres public read, then offline seed.
     }
-  } catch {
-    // Fall back to live Supabase Postgres public read, then offline seed.
   }
 
   if (isSupabaseConfigured && supabase) {
@@ -109,14 +122,16 @@ export async function fetchPlayersWithFallback(
   params.set('page', String(filter.page ?? 1));
   params.set('pageSize', String(filter.pageSize ?? 24));
 
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/seasons/${seasonId}/players?${params.toString()}`);
-    if (res.ok) {
-      const data = (await res.json()) as PlayerListResponse;
-      return { ...data, source: 'server' };
+  if (shouldTryLocalBackend()) {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/seasons/${seasonId}/players?${params.toString()}`);
+      if (res.ok) {
+        const data = (await res.json()) as PlayerListResponse;
+        return { ...data, source: 'server' };
+      }
+    } catch {
+      // Fall back to live Supabase Postgres public read, then offline seed.
     }
-  } catch {
-    // Fall back to live Supabase Postgres public read, then offline seed.
   }
 
   let all: PlayerRecord[] = getOfflinePlayers(seasonId);
