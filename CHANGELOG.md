@@ -2,6 +2,12 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [1.0.3] - 2026-12-27 (Production Deployment Kit & Docker Runtime Fix)
+### Added & Fixed
+- Fixed backend production `start` script (`tsx src/server.ts`) and moved `tsx` to runtime `dependencies` so `@shared` resolves properly outside dev mode.
+- Added monorepo-ready `backend/Dockerfile`, one-click `render.yaml`, and beginner-friendly `DEPLOYMENT.md`.
+- Verified `backend` `tsc` build and Vite live `.env.local` auto-restart.
+
 ## [1.0.2] - 2026-12-27 (Live Supabase Schema & Seed + Vercel Project Setup)
 ### Added & Verified
 - Applied hardened `001_initial_schema.sql` (23 tables, RLS enabled on all 23, `TO anon, authenticated` reference policies) to live Supabase Postgres 17 (`xiykwrmrkbjwbcgrxqrs`).

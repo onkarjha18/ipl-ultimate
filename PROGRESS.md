@@ -19,6 +19,11 @@ This file is updated at the end of every phase and milestone so you always know 
 
 ## Session Summary
 
+### 2026-12-27 — Production Deployment Kit (`v1.0.3`)
+- Fixed `backend/package.json` `start` script (`tsx src/server.ts`) so `@shared` resolves cleanly in production containers (caught during `tsc` `dist/` inspection).
+- Added `backend/Dockerfile`, `render.yaml`, and `DEPLOYMENT.md` for one-click backend hosting + Vercel frontend setup.
+- Confirmed Vite dev server automatically picked up live `frontend/.env.local` (`Supabase` config).
+
 ### 2026-12-27 — Live Supabase Migration, Seed & Vercel Project Config (`v1.0.2`)
 - Hardened `database/migrations/001_initial_schema.sql` (`DROP POLICY IF EXISTS`, RLS enabled on all **23** public tables, explicit `TO anon, authenticated` read policies on 6 reference tables).
 - Applied migration and seeded live Supabase project `xiykwrmrkbjwbcgrxqrs` (`teams`: 10, `ai_strategies`: 5, `auction_seasons`: 3, `players`: 195, `season_players`: 585 across 4 cap statuses).

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ipl-ultimate-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        value: https://xiykwrmrkbjwbcgrxqrs.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
