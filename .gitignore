@@ -45,7 +45,8 @@ godot-game/export/
 assets-src/*.blend1
 assets-src/*.blend2
 
-# Local database dumps
+# Local database dumps & dev room snapshots
 *.sqlite
 *.db
 database/local-dumps/
+backend/data/

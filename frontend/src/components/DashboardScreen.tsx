@@ -5,9 +5,10 @@ import {
   Gamepad2,
   Gavel,
   Lock,
+  LogIn,
+  PlusCircle,
   Settings,
   Trophy,
-  Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import type { AppView } from './Navbar';
@@ -17,12 +18,6 @@ interface DashboardScreenProps {
 }
 
 const UPCOMING_MODULES = [
-  {
-    phase: 'Phase 3',
-    icon: Users,
-    title: 'Private Rooms & Lobby',
-    desc: 'Create room codes like IPL2027, invite friends, sync live participants.',
-  },
   {
     phase: 'Phase 4',
     icon: Lock,
@@ -81,10 +76,26 @@ export function DashboardScreen({ onNavigate }: DashboardScreenProps) {
         <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
-            onClick={() => onNavigate('franchises')}
+            onClick={() => onNavigate('create_room')}
             className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 px-4 py-2.5 text-sm font-bold text-stadium-950 transition hover:brightness-110"
           >
-            Preview 10 Franchises
+            <PlusCircle className="h-4 w-4" />
+            Create Private Room
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('join_room')}
+            className="flex items-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-sm font-semibold text-sky-200 transition hover:bg-sky-500/25"
+          >
+            <LogIn className="h-4 w-4" />
+            Join Room
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('franchises')}
+            className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+          >
+            10 Franchises
             <ArrowRight className="h-4 w-4" />
           </button>
           <button

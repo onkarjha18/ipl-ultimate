@@ -2,7 +2,15 @@ import { Menu, Shield, LogOut, Settings, Home, Users, X } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
-export type AppView = 'welcome' | 'auth' | 'dashboard' | 'franchises' | 'settings';
+export type AppView =
+  | 'welcome'
+  | 'auth'
+  | 'dashboard'
+  | 'franchises'
+  | 'settings'
+  | 'create_room'
+  | 'join_room'
+  | 'lobby';
 
 interface NavbarProps {
   currentView: AppView;

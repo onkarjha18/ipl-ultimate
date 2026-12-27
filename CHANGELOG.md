@@ -2,6 +2,13 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [0.3.0-dev] - 2026-12-27 (Phase 3: Private Rooms & Multiplayer Lobby — Pending Build/Test)
+### Added
+- `shared/src/rooms.ts` with room snapshot, participant, team state, and validation helpers.
+- `backend/` Express + TypeScript + Socket.IO server (`config`, `logger`, `auth`, `roomCode`, `validation`, `roomStore`, `app`, `server`) + `roomStore.test.ts`.
+- `frontend/` `CreateRoomScreen`, `JoinRoomScreen`, `LobbyScreen`, `api.ts`, and `socket.ts` wired to Dashboard & App shell.
+- Pending live verification & test execution once Node.js LTS is installed.
+
 ## [0.2.0-dev] - 2026-12-27 (Phase 2: Web App Source — Pending Build/Test)
 ### Added
 - `shared/` TypeScript package with all 10 franchises, `getAiTeamCount()`, rule types, cap status types, and 12 auction set labels.

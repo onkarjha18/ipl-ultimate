@@ -1,7 +1,11 @@
+import type { RoomSnapshot } from '@shared';
 import { useEffect, useState } from 'react';
 import { AuthScreen } from './components/AuthScreen';
+import { CreateRoomScreen } from './components/CreateRoomScreen';
 import { DashboardScreen } from './components/DashboardScreen';
 import { FranchisesScreen } from './components/FranchisesScreen';
+import { JoinRoomScreen } from './components/JoinRoomScreen';
+import { LobbyScreen } from './components/LobbyScreen';
 import { Navbar, type AppView } from './components/Navbar';
 import { SettingsScreen } from './components/SettingsScreen';
 import { WelcomeScreen } from './components/WelcomeScreen';
@@ -10,12 +14,20 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 function AppShell() {
   const { user, loading } = useAuth();
   const [view, setView] = useState<AppView>('welcome');
+  const [activeRoom, setActiveRoom] = useState<RoomSnapshot | null>(null);
 
   useEffect(() => {
     if (!loading && user && (view === 'welcome' || view === 'auth')) {
       setView('dashboard');
     }
-    if (!loading && !user && view === 'dashboard') {
+    if (
+      !loading &&
+      !user &&
+      (view === 'dashboard' ||
+        view === 'create_room' ||
+        view === 'join_room' ||
+        view === 'lobby')
+    ) {
       setView('auth');
     }
   }, [loading, user, view]);
@@ -37,6 +49,33 @@ function AppShell() {
         {view === 'dashboard' && <DashboardScreen onNavigate={setView} />}
         {view === 'franchises' && <FranchisesScreen />}
         {view === 'settings' && <SettingsScreen />}
+        {view === 'create_room' && (
+          <CreateRoomScreen
+            onBack={() => setView('dashboard')}
+            onRoomCreated={(room) => {
+              setActiveRoom(room);
+              setView('lobby');
+            }}
+          />
+        )}
+        {view === 'join_room' && (
+          <JoinRoomScreen
+            onBack={() => setView('dashboard')}
+            onRoomJoined={(room) => {
+              setActiveRoom(room);
+              setView('lobby');
+            }}
+          />
+        )}
+        {view === 'lobby' && activeRoom && (
+          <LobbyScreen
+            initialRoom={activeRoom}
+            onLeave={() => {
+              setActiveRoom(null);
+              setView('dashboard');
+            }}
+          />
+        )}
       </main>
       <footer className="border-t border-white/5 py-5 text-center text-xs text-slate-500">
         IPL Ultimate &middot; Original placeholder franchise artwork &middot; Built step-by-step

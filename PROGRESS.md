@@ -6,12 +6,21 @@ This file is updated at the end of every phase and milestone so you always know 
 
 ## Current Phase
 - **Phase 1: Project Architecture, Setup & Documentation** — **Complete!**
-- **Phase 2: Website Homepage, Login & Dashboard** — **Code Written (Awaiting Node.js & Git to Build, Test & Push)**
-- **Next:** Install Node.js LTS & Git, connect your GitHub repo link, run `npm install` + `npm run build`, verify Phase 2 in the browser, push to GitHub, then move to **Phase 3: Private Rooms & Multiplayer Lobby**.
+- **Phase 2: Website Homepage, Login & Dashboard** — **Source Written & Uploaded (Awaiting Node.js to Build & Test)**
+- **Phase 3: Private Rooms & Multiplayer Lobby** — **Source Written & Uploaded (Awaiting Node.js to Build & Test)**
+- **GitHub Repository:** https://github.com/onkarjha18/ipl-ultimate
+- **Next:** **Phase 4: 10-Team Selection & AI Assignment** (and install Node.js LTS from https://nodejs.org so we can run `npm install`, `vitest`, and live browser tests!)
 
 ---
 
 ## Session Summary
+
+### 2026-12-27 — Phase 3 Source Files Created & Uploaded
+- **What we built:**
+  - `shared/src/rooms.ts`: shared `RoomSnapshot`, `RoomParticipant`, `RoomTeamState`, `CreateRoomInput`, `JoinRoomInput`, and room code validation helpers.
+  - `backend/`: real Express + Socket.IO + TypeScript server with Zod validation, structured JSON logging, scrypt-hashed optional room passwords, host-only controls, member-only private room reads, max-10-human limit, exact-10-franchise invariant, disconnect/reconnect timer tracking, atomic disk persistence, and Vitest test suite (`roomStore.test.ts`).
+  - `frontend/`: `CreateRoomScreen`, `JoinRoomScreen`, `LobbyScreen` (real Socket.IO live sync, copyable room code, ready toggle, host button), REST client (`api.ts`), and Socket.IO factory (`socket.ts`) wired into `DashboardScreen` and `App.tsx`.
+- **Not yet tested:** Node.js (`node`/`npm`) is still not installed on this Mac, so `npm install`, `tsc`, `vitest`, and multi-browser live tests have **not** been executed yet.
 
 ### 2026-12-27 — Phase 2 Source Files Created
 - **What we built:**

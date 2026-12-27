@@ -35,13 +35,15 @@ Legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending
 - [ ] Run `npm install`, `typecheck`, `build`, and test navigation once Node.js is installed
 
 ## Phase 3: Private Rooms & Multiplayer Lobby
-- [ ] Initialize Node.js + TypeScript + Express + Socket.IO in `backend/`
-- [ ] Configure Zod validation, CORS, structured logging, and error handling
-- [ ] Implement Create Room (unique code generator e.g. `IPL2027`)
-- [ ] Implement Join Room (code + authorization check)
-- [ ] Implement Multiplayer Lobby screen & real-time participant sync
-- [ ] Implement Host controls & session persistence
-- [ ] Write automated tests for room access control & multi-client sync
+- [x] Add shared room, participant, rules, and error types in `shared/src/rooms.ts`
+- [/] Initialize Node.js + TypeScript + Express + Socket.IO in `backend/` *(source files created; awaiting Node.js to install & run)*
+- [x] Configure Zod validation, CORS, structured logging, and error handling
+- [x] Implement Create Room (crypto-safe unique code generator e.g. `IPL7K2Q` or custom e.g. `IPL2027`)
+- [x] Implement Join Room (code + optional scrypt-hashed password + max 10 humans check)
+- [x] Implement Multiplayer Lobby screen & real-time Socket.IO participant sync
+- [x] Implement Host controls & atomic JSON snapshot persistence (ready for PostgreSQL swap in Phase 5)
+- [x] Write Vitest automated tests for room access control, password hashing, 10-franchise invariant, cap of 10 humans, and disconnect/reconnect
+- [ ] Run `npm install`, `typecheck`, `build`, `npm test`, and multi-browser tests once Node.js is installed
 
 ## Phase 4: 10-Team Selection & AI Assignment
 - [ ] Build Team Selection screen showing all 10 franchises (Human / AI / Available)
