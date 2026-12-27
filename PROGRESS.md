@@ -6,15 +6,22 @@ This file is updated at the end of every phase and milestone so you always know 
 
 ## Current Phase
 - **Phase 1: Project Architecture, Setup & Documentation** — **Complete!**
-- **Phase 2: Website Homepage, Login & Dashboard** — **Source Written & Uploaded (Awaiting Node.js to Build & Test)**
-- **Phase 3: Private Rooms & Multiplayer Lobby** — **Source Written & Uploaded (Awaiting Node.js to Build & Test)**
-- **Phase 4: 10-Team Selection & AI Assignment** — **Source Written & Uploaded (Awaiting Node.js to Build & Test)**
+- **Phases 2–5:** **Source Written & Uploaded to GitHub (Awaiting Node.js to Build, Test & Run Migrations)**
 - **GitHub Repository:** https://github.com/onkarjha18/ipl-ultimate
-- **Next:** **Phase 5: Real Player Database & Player Profiles** (PostgreSQL/Supabase migrations, massive capped & uncapped Indian/overseas seed pool, 17 filters, season separation, CSV/JSON bulk import, and Player Profile screen!)
+- **Next:** **Phase 6: Live Auction & Bidding** (and install Node.js LTS from https://nodejs.org to execute `npm install`, `tsc`, `vitest`, and live browser checks!).
 
 ---
 
 ## Session Summary
+
+### 2026-12-27 — Phase 5 Source Files Created & Uploaded
+- **What we built:**
+  - `database/migrations/001_initial_schema.sql`: complete PostgreSQL/Supabase relational schema with constraints, indexes, and RLS policies.
+  - `database/templates/players_import_template.csv` & `.json`: ready-to-use admin import templates.
+  - `database/seeds/starter_players.json`: **195 real Indian & overseas cricketers** across **16 countries** (`62` Indian Capped, `42` Indian Uncapped, `78` Overseas Capped, `13` Overseas Uncapped) — strictly **zero** fabricated stats, caps, DOBs, or official base prices!
+  - `shared/src/players.ts`, `backend/src/players/importParser.ts`, `backend/src/players/playerStore.ts`, `backend/src/__tests__/playerStore.test.ts`, and REST endpoints in `app.ts`.
+  - `frontend/src/lib/playerApi.ts`, `PlayerDatabaseScreen.tsx` (with offline sample fallback, season switcher, filters, pagination, CSV/JSON import), and `PlayerProfileModal.tsx`.
+- **Not yet tested:** Node.js is still not installed on this Mac, so `tsc`, `vitest`, live backend/frontend checks, and Supabase migration execution have **not** been run yet.
 
 ### 2026-12-27 — Phase 4 Source Files Created & Uploaded
 - **What we built:**

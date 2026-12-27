@@ -1,4 +1,4 @@
-import { Menu, Shield, LogOut, Settings, Home, Users, X } from 'lucide-react';
+import { Menu, Shield, LogOut, Settings, Home, Users, Database, X } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
@@ -7,6 +7,7 @@ export type AppView =
   | 'auth'
   | 'dashboard'
   | 'franchises'
+  | 'players'
   | 'settings'
   | 'create_room'
   | 'join_room'
@@ -25,11 +26,13 @@ export function Navbar({ currentView, onNavigate }: NavbarProps) {
     ? [
         { id: 'dashboard', label: 'Dashboard', icon: Home },
         { id: 'franchises', label: '10 Franchises', icon: Users },
+        { id: 'players', label: 'Players', icon: Database },
         { id: 'settings', label: 'Settings', icon: Settings },
       ]
     : [
         { id: 'welcome', label: 'Home', icon: Home },
         { id: 'franchises', label: '10 Franchises', icon: Users },
+        { id: 'players', label: 'Players', icon: Database },
         { id: 'settings', label: 'Settings', icon: Settings },
       ];
 

@@ -12,6 +12,8 @@ import {
 import { config } from './config';
 import { logger } from './logger';
 import { RoomError, RoomStore } from './rooms/roomStore';
+import { PlayerStore } from './players/playerStore';
+import type { AuctionSetKey, AvailabilityStatus, PlayerFilterQuery, PlayerRole } from '@shared';
 import {
   auctionRulesPatchSchema,
   createRoomSchema,
@@ -22,8 +24,9 @@ import {
   socketSelectTeamSchema,
 } from './rooms/validation';
 
-export function createServer(roomStore?: RoomStore) {
+export function createServer(roomStore?: RoomStore, playerStore?: PlayerStore) {
   const store = roomStore ?? new RoomStore(config.roomPersistencePath);
+  const players = playerStore ?? new PlayerStore();
   const app = express();
 
   app.use(
@@ -46,6 +49,93 @@ export function createServer(roomStore?: RoomStore) {
 
   app.get('/api/teams', (_req: Request, res: Response) => {
     res.json({ teams: FRANCHISES });
+  });
+
+  app.get('/api/seasons', (_req: Request, res: Response) => {
+    res.json({ seasons: players.listSeasons() });
+  });
+
+  app.get('/api/seasons/:seasonId/players', (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const q = req.query;
+      const filter: PlayerFilterQuery = {
+        search: typeof q.search === 'string' ? q.search : undefined,
+        segment: typeof q.segment === 'string' ? (q.segment as PlayerFilterQuery['segment']) : 'all',
+        country: typeof q.country === 'string' ? q.country : undefined,
+        role: typeof q.role === 'string' && q.role !== 'all' ? (q.role as PlayerRole) : undefined,
+        bowlingSubtype:
+          q.bowlingSubtype === 'fast' || q.bowlingSubtype === 'spin'
+            ? q.bowlingSubtype
+            : undefined,
+        auctionSet:
+          typeof q.auctionSet === 'string' && q.auctionSet !== 'all'
+            ? (q.auctionSet as AuctionSetKey)
+            : undefined,
+        availability:
+          typeof q.availability === 'string' && q.availability !== 'all'
+            ? (q.availability as AvailabilityStatus)
+            : undefined,
+        minBasePriceLakhs:
+          typeof q.minBasePriceLakhs === 'string' && q.minBasePriceLakhs !== ''
+            ? Number(q.minBasePriceLakhs)
+            : undefined,
+        maxBasePriceLakhs:
+          typeof q.maxBasePriceLakhs === 'string' && q.maxBasePriceLakhs !== ''
+            ? Number(q.maxBasePriceLakhs)
+            : undefined,
+        minRating:
+          typeof q.minRating === 'string' && q.minRating !== ''
+            ? Number(q.minRating)
+            : undefined,
+        maxRating:
+          typeof q.maxRating === 'string' && q.maxRating !== ''
+            ? Number(q.maxRating)
+            : undefined,
+        page: typeof q.page === 'string' ? Number(q.page) : 1,
+        pageSize: typeof q.pageSize === 'string' ? Number(q.pageSize) : 24,
+      };
+      res.json(players.queryPlayers(req.params.seasonId, filter));
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  app.get('/api/players/:playerId', (req: Request, res: Response) => {
+    const found = players.getPlayerById(req.params.playerId);
+    if (!found) {
+      res.status(404).json({ error: { code: 'PLAYER_NOT_FOUND', message: 'Player not found.' } });
+      return;
+    }
+    res.json({ player: found });
+  });
+
+  app.post('/api/admin/players/import', requireAuth, (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = req.body as {
+        seasonId?: string;
+        format?: 'csv' | 'json';
+        payload?: string | unknown;
+        mode?: 'skip_duplicates' | 'update_existing';
+      };
+      if (!body.seasonId || (body.format !== 'csv' && body.format !== 'json')) {
+        res.status(400).json({
+          error: {
+            code: 'INVALID_IMPORT',
+            message: 'Provide seasonId and format (csv or json).',
+          },
+        });
+        return;
+      }
+      const report = players.importPlayers(
+        body.seasonId,
+        body.format,
+        body.payload,
+        body.mode ?? 'skip_duplicates'
+      );
+      res.json({ report });
+    } catch (err) {
+      next(err);
+    }
   });
 
   app.post('/api/rooms', requireAuth, (req: Request, res: Response, next: NextFunction) => {

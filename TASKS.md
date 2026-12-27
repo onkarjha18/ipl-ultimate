@@ -54,13 +54,14 @@ Legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending
 - [ ] Run `vitest` and multi-browser verification once Node.js is installed
 
 ## Phase 5: Real Player Database & Player Profiles
-- [ ] Set up PostgreSQL / Supabase migrations for all tables in `DATABASE_SCHEMA.md`
-- [ ] Implement Season Management (2025, 2026, 2027, custom future seasons)
-- [ ] Build CSV/JSON bulk import pipeline with duplicate detection & provenance tracking
-- [ ] Populate clearly labelled verified/sample seed dataset covering Indian Capped, Indian Uncapped, Overseas Capped, and Overseas Uncapped players
-- [ ] Build 17 advanced player filters & search
-- [ ] Build premium Player Profile screen (stats, caps, source, last verified date)
-- [ ] Write automated tests for import validation, duplicate checks, and season isolation
+- [x] Create PostgreSQL / Supabase SQL migration (`database/migrations/001_initial_schema.sql`) matching `DATABASE_SCHEMA.md`
+- [x] Implement Season Management (`2025`, `2026`, `2027`, custom future seasons — isolated per season)
+- [x] Build CSV/JSON bulk import pipeline & templates with duplicate detection & provenance tracking
+- [x] Seed **195 real Indian & international cricketers** across **16 countries** (`indian_capped`, `indian_uncapped`, `overseas_capped`, `overseas_uncapped`) with zero fabricated stats/prices/caps
+- [x] Build advanced player filters & search (all segments, country, role, pace/spin, 12 auction sets, availability, rating)
+- [x] Build premium Player Profile modal (custom game ratings clearly separated from unverified real-world stats/caps + source provenance)
+- [x] Write automated Vitest tests (`playerStore.test.ts`) for all 4 segments, non-fabricated fields, season isolation, and duplicate import checks
+- [ ] Run migrations against live Supabase project & execute `vitest` once Node.js is installed
 
 ## Phase 6: Live Auction & Bidding
 - [ ] Build Auction Waiting Room & customizable 12-set auction order

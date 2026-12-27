@@ -1,0 +1,2 @@
+external_ref,full_name,country,nationality,is_indian,cap_status,primary_role,bowling_subtype,batting_style,bowling_style,date_of_birth,auction_set,base_price_lakhs,availability_status,pool_type,overall_rating,batting_rating,bowling_rating,fielding_rating,verification_status,data_source,last_verified_at
+IND-EXAMPLE-001,Example Player Name,India,Indian,true,indian_uncapped,batter,none,Right-hand bat,None,,uncapped_indian_batters,,unverified,custom_expanded,70,72,25,68,unverified,Replace with verified BCCI/IPL source URL or official list,

@@ -2,6 +2,14 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [0.5.0-dev] - 2026-12-27 (Phase 5: Real Player Database & Profiles — Pending Build/Test)
+### Added
+- `database/migrations/001_initial_schema.sql` full PostgreSQL/Supabase relational schema.
+- `database/templates/players_import_template.csv` & `.json`.
+- `database/seeds/starter_players.json` with 195 real Indian & overseas capped/uncapped cricketers across 16 countries (zero fabricated stats/prices/caps).
+- Season-isolated `PlayerStore`, CSV/JSON bulk importer with duplicate detection, REST endpoints, and `playerStore.test.ts`.
+- `PlayerDatabaseScreen.tsx` and `PlayerProfileModal.tsx` with offline sample fallback and provenance labeling.
+
 ## [0.4.0-dev] - 2026-12-27 (Phase 4: 10-Team Selection & AI Assignment — Pending Build/Test)
 ### Added
 - Atomic team selection, team switching, duplicate ownership prevention (`TEAM_ALREADY_TAKEN`), and host-only lock + AI assignment with varied strategies.

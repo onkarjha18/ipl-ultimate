@@ -18,12 +18,6 @@ interface DashboardScreenProps {
 
 const UPCOMING_MODULES = [
   {
-    phase: 'Phase 5',
-    icon: Database,
-    title: 'Capped & Uncapped Player DB',
-    desc: 'Season-specific real Indian & overseas pool, 17 filters, CSV/JSON import.',
-  },
-  {
     phase: 'Phase 6–7',
     icon: Gavel,
     title: 'Live Auction & AI Managers',
@@ -82,6 +76,14 @@ export function DashboardScreen({ onNavigate }: DashboardScreenProps) {
           >
             <LogIn className="h-4 w-4" />
             Join Room
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('players')}
+            className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+          >
+            <Database className="h-4 w-4" />
+            Player Database
           </button>
           <button
             type="button"

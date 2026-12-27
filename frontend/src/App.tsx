@@ -7,6 +7,7 @@ import { FranchisesScreen } from './components/FranchisesScreen';
 import { JoinRoomScreen } from './components/JoinRoomScreen';
 import { LobbyScreen } from './components/LobbyScreen';
 import { Navbar, type AppView } from './components/Navbar';
+import { PlayerDatabaseScreen } from './components/PlayerDatabaseScreen';
 import { SettingsScreen } from './components/SettingsScreen';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -48,6 +49,7 @@ function AppShell() {
         {view === 'auth' && <AuthScreen onNavigate={setView} />}
         {view === 'dashboard' && <DashboardScreen onNavigate={setView} />}
         {view === 'franchises' && <FranchisesScreen />}
+        {view === 'players' && <PlayerDatabaseScreen />}
         {view === 'settings' && <SettingsScreen />}
         {view === 'create_room' && (
           <CreateRoomScreen

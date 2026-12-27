@@ -1,0 +1,28 @@
+[
+  {
+    "externalRef": "IND-EXAMPLE-001",
+    "fullName": "Example Player Name",
+    "country": "India",
+    "nationality": "Indian",
+    "isIndian": true,
+    "capStatus": "indian_uncapped",
+    "primaryRole": "batter",
+    "bowlingSubtype": "none",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "None",
+    "dateOfBirth": null,
+    "domesticTeams": ["Replace with verified state team"],
+    "previousIplTeams": [],
+    "auctionSet": "uncapped_indian_batters",
+    "basePriceLakhs": null,
+    "availabilityStatus": "unverified",
+    "poolType": "custom_expanded",
+    "overallRating": 70,
+    "battingRating": 72,
+    "bowlingRating": 25,
+    "fieldingRating": 68,
+    "verificationStatus": "unverified",
+    "dataSource": "Replace with verified BCCI/IPL/ICC source",
+    "lastVerifiedAt": null
+  }
+]
