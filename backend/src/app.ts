@@ -16,8 +16,10 @@ import {
   auctionRulesPatchSchema,
   createRoomSchema,
   joinRoomSchema,
+  selectTeamSchema,
   socketReadySchema,
   socketRoomJoinSchema,
+  socketSelectTeamSchema,
 } from './rooms/validation';
 
 export function createServer(roomStore?: RoomStore) {
@@ -128,6 +130,53 @@ export function createServer(roomStore?: RoomStore) {
           req.authUser!.userId,
           parsed.data
         );
+        io.to(`room:${snapshot.id}`).emit('room:snapshot', snapshot);
+        res.json({ room: snapshot });
+      } catch (err) {
+        next(err);
+      }
+    }
+  );
+
+  app.post(
+    '/api/rooms/:roomId/select-team',
+    requireAuth,
+    (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const parsed = selectTeamSchema.safeParse(req.body);
+        if (!parsed.success) {
+          res.status(400).json({
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Select a valid franchise code.',
+            },
+          });
+          return;
+        }
+        const snapshot = store.selectTeam(
+          req.params.roomId,
+          req.authUser!.userId,
+          parsed.data.teamCode
+        );
+        io.to(`room:${snapshot.id}`).emit('team:updated', { teams: snapshot.teams });
+        io.to(`room:${snapshot.id}`).emit('room:snapshot', snapshot);
+        res.json({ room: snapshot });
+      } catch (err) {
+        next(err);
+      }
+    }
+  );
+
+  app.post(
+    '/api/rooms/:roomId/lock-teams',
+    requireAuth,
+    (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const snapshot = store.lockTeamsAndAssignAI(
+          req.params.roomId,
+          req.authUser!.userId
+        );
+        io.to(`room:${snapshot.id}`).emit('team:updated', { teams: snapshot.teams });
         io.to(`room:${snapshot.id}`).emit('room:snapshot', snapshot);
         res.json({ room: snapshot });
       } catch (err) {
@@ -252,6 +301,50 @@ export function createServer(roomStore?: RoomStore) {
         }
       }
     );
+
+    socket.on('team:select', (payload: unknown, ack?: (resp: unknown) => void) => {
+      const parsed = socketSelectTeamSchema.safeParse(payload);
+      if (!parsed.success) {
+        ack?.({ ok: false, error: 'Invalid team selection request.' });
+        return;
+      }
+      try {
+        const snapshot = store.selectTeam(
+          parsed.data.roomId,
+          user.userId,
+          parsed.data.teamCode
+        );
+        io.to(`room:${parsed.data.roomId}`).emit('team:updated', {
+          teams: snapshot.teams,
+        });
+        io.to(`room:${parsed.data.roomId}`).emit('room:snapshot', snapshot);
+        ack?.({ ok: true, room: snapshot });
+      } catch (err) {
+        const message =
+          err instanceof RoomError ? err.message : 'Unable to select franchise.';
+        ack?.({ ok: false, error: message });
+      }
+    });
+
+    socket.on('host:lock_teams', (payload: unknown, ack?: (resp: unknown) => void) => {
+      const parsed = socketRoomJoinSchema.safeParse(payload);
+      if (!parsed.success) {
+        ack?.({ ok: false, error: 'Invalid room ID.' });
+        return;
+      }
+      try {
+        const snapshot = store.lockTeamsAndAssignAI(parsed.data.roomId, user.userId);
+        io.to(`room:${parsed.data.roomId}`).emit('team:updated', {
+          teams: snapshot.teams,
+        });
+        io.to(`room:${parsed.data.roomId}`).emit('room:snapshot', snapshot);
+        ack?.({ ok: true, room: snapshot });
+      } catch (err) {
+        const message =
+          err instanceof RoomError ? err.message : 'Unable to lock teams.';
+        ack?.({ ok: false, error: message });
+      }
+    });
 
     socket.on('disconnect', () => {
       logger.info('socket.disconnected', { socketId: socket.id, userId: user.userId });

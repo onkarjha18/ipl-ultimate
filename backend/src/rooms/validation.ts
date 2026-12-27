@@ -42,3 +42,25 @@ export const socketReadySchema = z.object({
   roomId: z.string().uuid(),
   isReady: z.boolean(),
 });
+
+export const franchiseCodeSchema = z.enum([
+  'CSK',
+  'MI',
+  'RCB',
+  'KKR',
+  'SRH',
+  'RR',
+  'DC',
+  'PBKS',
+  'GT',
+  'LSG',
+]);
+
+export const selectTeamSchema = z.object({
+  teamCode: franchiseCodeSchema,
+});
+
+export const socketSelectTeamSchema = z.object({
+  roomId: z.string().uuid(),
+  teamCode: franchiseCodeSchema,
+});

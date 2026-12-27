@@ -1,4 +1,4 @@
-import { TOTAL_FRANCHISES, type RoomSnapshot } from '@shared';
+import { TOTAL_FRANCHISES, type FranchiseCode, type RoomSnapshot } from '@shared';
 import {
   Bot,
   Check,
@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { useAuth } from '../context/AuthContext';
 import { createRoomSocket } from '../lib/socket';
+import { TeamSelectionPanel } from './TeamSelectionPanel';
 
 interface LobbyScreenProps {
   initialRoom: RoomSnapshot;
@@ -65,6 +66,10 @@ export function LobbyScreen({ initialRoom, onLeave }: LobbyScreenProps) {
         setRoom(snapshot);
       });
 
+      socket.on('team:updated', (payload: { teams: RoomSnapshot['teams'] }) => {
+        setRoom((prev) => ({ ...prev, teams: payload.teams }));
+      });
+
       socket.on('connect_error', () => {
         setConnected(false);
         setFeedback('Reconnecting to multiplayer server...');
@@ -109,6 +114,34 @@ export function LobbyScreen({ initialRoom, onLeave }: LobbyScreenProps) {
     setFeedback(null);
     socketRef.current.emit(
       'host:advance_to_team_selection',
+      { roomId: room.id },
+      (resp: SocketAck) => {
+        if (!resp?.ok && resp?.error) {
+          setFeedback(resp.error);
+        }
+      }
+    );
+  }
+
+  function handleSelectTeam(teamCode: FranchiseCode) {
+    if (!socketRef.current) return;
+    setFeedback(null);
+    socketRef.current.emit(
+      'team:select',
+      { roomId: room.id, teamCode },
+      (resp: SocketAck) => {
+        if (!resp?.ok && resp?.error) {
+          setFeedback(resp.error);
+        }
+      }
+    );
+  }
+
+  function handleLockTeams() {
+    if (!socketRef.current) return;
+    setFeedback(null);
+    socketRef.current.emit(
+      'host:lock_teams',
       { roomId: room.id },
       (resp: SocketAck) => {
         if (!resp?.ok && resp?.error) {
@@ -253,19 +286,29 @@ export function LobbyScreen({ initialRoom, onLeave }: LobbyScreenProps) {
             {me?.isReady ? 'Mark Not Ready' : 'Mark Ready'}
           </button>
 
-          {isHost && (
+          {isHost && room.status === 'lobby' && (
             <button
               type="button"
               onClick={handleAdvanceToTeamSelection}
-              disabled={!connected || !allReady || room.status !== 'lobby'}
+              disabled={!connected || !allReady}
               className="rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 px-5 py-2.5 text-sm font-bold text-stadium-950 transition hover:brightness-110 disabled:opacity-50"
             >
-              {room.status === 'team_selection'
-                ? 'Team Selection Open (Built in Phase 4)'
-                : 'Open Team Selection'}
+              Open Team Selection
             </button>
           )}
         </div>
+
+        {(room.status === 'team_selection' || room.status === 'auction_waiting' || room.teamsLocked) &&
+          user && (
+            <TeamSelectionPanel
+              room={room}
+              currentUserId={user.id}
+              isHost={isHost}
+              connected={connected}
+              onSelectTeam={handleSelectTeam}
+              onLockTeams={handleLockTeams}
+            />
+          )}
       </div>
     </div>
   );

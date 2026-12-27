@@ -6,8 +6,10 @@ import {
   FRANCHISES,
   TOTAL_FRANCHISES,
   getAiTeamCount,
+  type AiStrategyCode,
   type AuctionRules,
   type CreateRoomInput,
+  type FranchiseCode,
   type JoinRoomInput,
   type RoomParticipant,
   type RoomSnapshot,
@@ -57,6 +59,14 @@ function verifyPassword(password: string, salt: string, expectedHash: string): b
   return crypto.timingSafeEqual(actual, expected);
 }
 
+const AI_STRATEGY_ROTATION: readonly { code: AiStrategyCode; label: string }[] = [
+  { code: 'balanced', label: 'Balanced Strategist' },
+  { code: 'aggressive', label: 'Aggressive Bidder' },
+  { code: 'budget_conscious', label: 'Budget Tactician' },
+  { code: 'bowling_focused', label: 'Bowling Specialist' },
+  { code: 'batting_focused', label: 'Batting Specialist' },
+];
+
 function buildInitialTeams(): RoomTeamState[] {
   return FRANCHISES.map((f) => ({
     teamId: f.id,
@@ -65,6 +75,8 @@ function buildInitialTeams(): RoomTeamState[] {
     ownerUserId: null,
     ownerDisplayName: null,
     activeController: 'none',
+    aiStrategy: null,
+    aiManagerName: null,
     isLocked: false,
   }));
 }
@@ -398,6 +410,134 @@ export class RoomStore {
     member.lastSeenAt = now.toISOString();
     member.reconnectDeadlineAt = deadline.toISOString();
     room.updatedAt = now.toISOString();
+    this.persistToDisk();
+    return this.toSnapshot(room);
+  }
+
+  selectTeam(roomId: string, userId: string, teamCode: FranchiseCode): RoomSnapshot {
+    const room = this.getRoomOrThrow(roomId);
+    const member = this.ensureMember(room, userId);
+
+    if (room.teamsLocked) {
+      throw new RoomError(
+        'ROOM_LOCKED',
+        'Team ownership is already locked and cannot be changed.',
+        409
+      );
+    }
+
+    if (room.status !== 'team_selection' && room.status !== 'lobby') {
+      throw new RoomError(
+        'INVALID_TRANSITION',
+        'Team selection is not currently open.',
+        409
+      );
+    }
+
+    const targetTeam = room.teams.find((t) => t.teamCode === teamCode);
+    if (!targetTeam) {
+      throw new RoomError('TEAM_NOT_FOUND', `Unknown franchise code: ${teamCode}.`, 404);
+    }
+
+    if (
+      targetTeam.ownershipType === 'human' &&
+      targetTeam.ownerUserId &&
+      targetTeam.ownerUserId !== userId
+    ) {
+      throw new RoomError(
+        'TEAM_ALREADY_TAKEN',
+        `${teamCode} is already selected by ${targetTeam.ownerDisplayName ?? 'another manager'}.`,
+        409
+      );
+    }
+
+    // Release any previous franchise owned by this human back to available.
+    for (const team of room.teams) {
+      if (team.ownerUserId === userId && team.teamCode !== teamCode) {
+        team.ownershipType = 'available';
+        team.ownerUserId = null;
+        team.ownerDisplayName = null;
+        team.activeController = 'none';
+        team.aiStrategy = null;
+        team.aiManagerName = null;
+      }
+    }
+
+    targetTeam.ownershipType = 'human';
+    targetTeam.ownerUserId = member.userId;
+    targetTeam.ownerDisplayName = member.displayName;
+    targetTeam.activeController = 'human';
+    targetTeam.aiStrategy = null;
+    targetTeam.aiManagerName = null;
+    member.selectedTeamCode = teamCode;
+
+    room.updatedAt = new Date().toISOString();
+    this.persistToDisk();
+    return this.toSnapshot(room);
+  }
+
+  lockTeamsAndAssignAI(roomId: string, userId: string): RoomSnapshot {
+    const room = this.getRoomOrThrow(roomId);
+    this.ensureHost(room, userId);
+
+    if (room.teamsLocked) {
+      throw new RoomError('ALREADY_LOCKED', 'Teams are already locked.', 409);
+    }
+
+    const unassignedHumans = room.participants.filter((p) => !p.selectedTeamCode);
+    if (unassignedHumans.length > 0) {
+      const names = unassignedHumans.map((p) => p.displayName).join(', ');
+      throw new RoomError(
+        'UNASSIGNED_PARTICIPANTS',
+        `Every human manager must pick a franchise before locking. Waiting for: ${names}.`,
+        409
+      );
+    }
+
+    // Double-check duplicate ownership invariant before locking.
+    const seenOwners = new Set<string>();
+    for (const team of room.teams) {
+      if (team.ownershipType === 'human') {
+        if (!team.ownerUserId || seenOwners.has(team.ownerUserId)) {
+          throw new RoomError(
+            'DUPLICATE_OWNERSHIP_DETECTED',
+            'Duplicate franchise ownership detected. Please re-select teams.',
+            409
+          );
+        }
+        seenOwners.add(team.ownerUserId);
+      }
+    }
+
+    // Assign AI ONLY after host locks team selection.
+    let aiIndex = 0;
+    for (const team of room.teams) {
+      team.isLocked = true;
+      if (team.ownershipType === 'available') {
+        const strategy = AI_STRATEGY_ROTATION[aiIndex % AI_STRATEGY_ROTATION.length];
+        team.ownershipType = 'ai';
+        team.ownerUserId = null;
+        team.ownerDisplayName = null;
+        team.activeController = 'ai';
+        team.aiStrategy = strategy.code;
+        team.aiManagerName = `${team.teamCode} AI (${strategy.label})`;
+        aiIndex += 1;
+      }
+    }
+
+    const humanOwned = room.teams.filter((t) => t.ownershipType === 'human').length;
+    const aiOwned = room.teams.filter((t) => t.ownershipType === 'ai').length;
+    if (humanOwned + aiOwned !== TOTAL_FRANCHISES) {
+      throw new RoomError(
+        'FRANCHISE_COUNT_INVARIANT_FAILED',
+        `Expected ${TOTAL_FRANCHISES} total controlled teams.`,
+        500
+      );
+    }
+
+    room.teamsLocked = true;
+    room.status = 'auction_waiting';
+    room.updatedAt = new Date().toISOString();
     this.persistToDisk();
     return this.toSnapshot(room);
   }

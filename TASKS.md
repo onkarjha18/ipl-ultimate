@@ -46,12 +46,12 @@ Legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending
 - [ ] Run `npm install`, `typecheck`, `build`, `npm test`, and multi-browser tests once Node.js is installed
 
 ## Phase 4: 10-Team Selection & AI Assignment
-- [ ] Build Team Selection screen showing all 10 franchises (Human / AI / Available)
-- [ ] Implement atomic team pick/change on backend (prevent duplicate ownership)
-- [ ] Implement Ready toggle for connected human managers
-- [ ] Implement Host Lock Team Selection -> auto-assign remaining teams to AI (always 10 total)
-- [ ] Verify 1 human = 9 AI up to 10 humans = 0 AI
-- [ ] Write automated tests for team selection, duplicate prevention, and AI assignment
+- [x] Build live Team Selection panel inside Lobby showing all 10 franchises (Your Team / Selected / Available / AI Controlled)
+- [x] Implement atomic team pick/change on backend (`selectTeam`) with duplicate ownership prevention (`TEAM_ALREADY_TAKEN`)
+- [x] Implement Ready toggle for connected human managers
+- [x] Implement Host Lock Team Selection (`lockTeamsAndAssignAI`) -> assigns remaining teams to AI with varied strategies **only after lock** (always 10 total)
+- [x] Write automated Vitest test suite (`teamSelection.test.ts`) verifying all splits from 1 human (9 AI) up to 10 humans (0 AI)
+- [ ] Run `vitest` and multi-browser verification once Node.js is installed
 
 ## Phase 5: Real Player Database & Player Profiles
 - [ ] Set up PostgreSQL / Supabase migrations for all tables in `DATABASE_SCHEMA.md`

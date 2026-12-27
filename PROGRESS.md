@@ -8,12 +8,21 @@ This file is updated at the end of every phase and milestone so you always know 
 - **Phase 1: Project Architecture, Setup & Documentation** — **Complete!**
 - **Phase 2: Website Homepage, Login & Dashboard** — **Source Written & Uploaded (Awaiting Node.js to Build & Test)**
 - **Phase 3: Private Rooms & Multiplayer Lobby** — **Source Written & Uploaded (Awaiting Node.js to Build & Test)**
+- **Phase 4: 10-Team Selection & AI Assignment** — **Source Written & Uploaded (Awaiting Node.js to Build & Test)**
 - **GitHub Repository:** https://github.com/onkarjha18/ipl-ultimate
-- **Next:** **Phase 4: 10-Team Selection & AI Assignment** (and install Node.js LTS from https://nodejs.org so we can run `npm install`, `vitest`, and live browser tests!)
+- **Next:** **Phase 5: Real Player Database & Player Profiles** (PostgreSQL/Supabase migrations, massive capped & uncapped Indian/overseas seed pool, 17 filters, season separation, CSV/JSON bulk import, and Player Profile screen!)
 
 ---
 
 ## Session Summary
+
+### 2026-12-27 — Phase 4 Source Files Created & Uploaded
+- **What we built:**
+  - `shared/src/rooms.ts`: added `aiStrategy` and `aiManagerName` fields to `RoomTeamState`.
+  - `backend/src/rooms/roomStore.ts` + `validation.ts` + `app.ts`: added `selectTeam()` (atomic switch & duplicate-ownership block), `lockTeamsAndAssignAI()` (host-only, verifies all humans picked, assigns varied AI personalities **only after lock**, enforces `human + ai === 10`), REST endpoints (`/select-team`, `/lock-teams`), and Socket.IO events (`team:select`, `host:lock_teams`, `team:updated`).
+  - `backend/src/__tests__/teamSelection.test.ts`: Vitest suite verifying every split from 1 human / 9 AI through 10 humans / 0 AI, switching, duplicate prevention, post-lock immutability, and AI strategy variety.
+  - `frontend/src/components/TeamSelectionPanel.tsx` wired seamlessly inside `LobbyScreen.tsx` so the single Socket.IO connection never drops when moving from Lobby -> Team Selection -> Auction Waiting Room.
+- **Not yet tested:** Node.js (`node`/`npm`) is still not installed on this Mac, so `tsc`, `vitest`, and live browser tests have **not** been executed yet.
 
 ### 2026-12-27 — Phase 3 Source Files Created & Uploaded
 - **What we built:**

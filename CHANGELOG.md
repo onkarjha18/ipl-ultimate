@@ -2,6 +2,13 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [0.4.0-dev] - 2026-12-27 (Phase 4: 10-Team Selection & AI Assignment — Pending Build/Test)
+### Added
+- Atomic team selection, team switching, duplicate ownership prevention (`TEAM_ALREADY_TAKEN`), and host-only lock + AI assignment with varied strategies.
+- REST routes (`/api/rooms/:roomId/select-team`, `/api/rooms/:roomId/lock-teams`) and Socket.IO events (`team:select`, `host:lock_teams`, `team:updated`).
+- `TeamSelectionPanel.tsx` integrated cleanly inside `LobbyScreen.tsx` with clear Human / AI / Available / Selected badges.
+- `teamSelection.test.ts` testing all splits from 1 human (9 AI) to 10 humans (0 AI).
+
 ## [0.3.0-dev] - 2026-12-27 (Phase 3: Private Rooms & Multiplayer Lobby — Pending Build/Test)
 ### Added
 - `shared/src/rooms.ts` with room snapshot, participant, team state, and validation helpers.

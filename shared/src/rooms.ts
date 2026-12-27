@@ -1,4 +1,10 @@
-import type { AuctionRules, ControllerMode, OwnershipType, RoomStatus } from './types';
+import type {
+  AiStrategyCode,
+  AuctionRules,
+  ControllerMode,
+  OwnershipType,
+  RoomStatus,
+} from './types';
 import type { FranchiseCode } from './franchises';
 
 export type ConnectionStatus = 'connected' | 'disconnected' | 'ai_takeover';
@@ -21,6 +27,8 @@ export interface RoomTeamState {
   ownerUserId: string | null;
   ownerDisplayName: string | null;
   activeController: ControllerMode;
+  aiStrategy: AiStrategyCode | null;
+  aiManagerName: string | null;
   isLocked: boolean;
 }
 

@@ -4,7 +4,6 @@ import {
   Database,
   Gamepad2,
   Gavel,
-  Lock,
   LogIn,
   PlusCircle,
   Settings,
@@ -18,12 +17,6 @@ interface DashboardScreenProps {
 }
 
 const UPCOMING_MODULES = [
-  {
-    phase: 'Phase 4',
-    icon: Lock,
-    title: 'Team Selection & Lock',
-    desc: 'Pick any open franchise with duplicate prevention and AI auto-assignment.',
-  },
   {
     phase: 'Phase 5',
     icon: Database,
