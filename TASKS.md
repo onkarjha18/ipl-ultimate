@@ -64,19 +64,21 @@ Legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending
 - [ ] Run migrations against live Supabase project & execute `vitest` once Node.js is installed
 
 ## Phase 6: Live Auction & Bidding
-- [ ] Build Auction Waiting Room & customizable 12-set auction order
-- [ ] Build configurable Auction Rules panel (purse, squad min/max, overseas limit, increments, retention/RTM)
-- [ ] Build server-authoritative auction state machine (intro, countdown, bid, sold, unsold, accelerated, re-round)
-- [ ] Build Live Auction screen (auctioneer stage, bids, purses, history, squad drawer)
-- [ ] Enforce server-side anti-cheat (no duplicates, overspending, overseas violations, unavailable players)
-- [ ] Write automated tests for every auction rule and edge case
+- [x] Build Auction Waiting Room & customizable 12-set auction order (`DEFAULT_AUCTION_SET_ORDER`)
+- [x] Implement configurable increment ladder, purse, squad min/max, overseas limit, and unsold return rounds
+- [x] Build server-authoritative auction engine (`backend/src/auction/auctionEngine.ts`)
+- [x] Build Live Auction UI (`LiveAuctionPanel.tsx`) with countdown timer, bid feed, purses & squad counts
+- [x] Enforce server-side anti-cheat (no duplicates, no self-outbid, mandatory reserve check, overseas limits, single-controller lock)
+- [x] Write automated Vitest suite (`auctionEngine.test.ts`)
+- [ ] Run `vitest` and multi-browser live auction tests once Node.js is installed
 
 ## Phase 7: Intelligent AI Auction Managers
-- [ ] Implement AI personalities (Aggressive, Budget-conscious, Balanced, Bowling-focused, Batting-focused)
-- [ ] Implement 9-step AI bidding evaluation algorithm
-- [ ] Implement disconnect detection, configurable reconnect timer, temporary AI takeover, and safe human reclaim
-- [ ] Ensure single-authority control (never simultaneous human + AI)
-- [ ] Write automated tests for AI strategy, budget pacing, and disconnect takeover
+- [x] Implement 5 distinct AI personalities (`aggressive`, `budget_conscious`, `balanced`, `bowling_focused`, `batting_focused`)
+- [x] Implement 9-step AI bidding evaluation algorithm (`backend/src/ai/aiAuctionManager.ts`)
+- [x] Implement temporary AI takeover & safe human reclaim (`activateTemporaryAiTakeover`, `reclaimHumanControl`)
+- [x] Enforce single-authority control (never simultaneous human + AI)
+- [x] Write automated Vitest suite (`aiManager.test.ts`)
+- [ ] Run `vitest` verification once Node.js is installed
 
 ## Phase 8: Squad Management & Playing XI
 - [ ] Build Team Management dashboard (strength ratings, Indian/overseas split, purse, comparison)

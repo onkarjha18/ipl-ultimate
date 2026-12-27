@@ -541,4 +541,60 @@ export class RoomStore {
     this.persistToDisk();
     return this.toSnapshot(room);
   }
+
+  setRoomStatus(roomId: string, status: RoomStatus): RoomSnapshot {
+    const room = this.getRoomOrThrow(roomId);
+    room.status = status;
+    room.updatedAt = new Date().toISOString();
+    this.persistToDisk();
+    return this.toSnapshot(room);
+  }
+
+  /**
+   * Switches a disconnected human's franchise to temporary AI takeover.
+   * Guarantees single authority: NEVER simultaneous human + AI control.
+   */
+  activateTemporaryAiTakeover(
+    roomId: string,
+    userId: string
+  ): { snapshot: RoomSnapshot; teamCode: FranchiseCode } | null {
+    const room = this.rooms.get(roomId);
+    if (!room) return null;
+    const member = room.participants.find((p) => p.userId === userId);
+    const team = room.teams.find((t) => t.ownerUserId === userId);
+    if (!member || !team) return null;
+
+    member.connectionStatus = 'ai_takeover';
+    team.activeController = 'ai';
+    team.aiStrategy = team.aiStrategy ?? 'balanced';
+    team.aiManagerName = `${team.teamCode} Temp AI (Conservative)`;
+    room.updatedAt = new Date().toISOString();
+    this.persistToDisk();
+    return { snapshot: this.toSnapshot(room), teamCode: team.teamCode };
+  }
+
+  /**
+   * Safely returns franchise control from temporary AI takeover back to the human owner.
+   */
+  reclaimHumanControl(
+    roomId: string,
+    userId: string
+  ): { snapshot: RoomSnapshot; teamCode: FranchiseCode } {
+    const room = this.getRoomOrThrow(roomId);
+    const member = this.ensureMember(room, userId);
+    const team = room.teams.find((t) => t.ownerUserId === userId);
+    if (!team) {
+      throw new RoomError('NO_OWNED_TEAM', 'You do not own a franchise in this room.', 404);
+    }
+
+    member.connectionStatus = 'connected';
+    member.reconnectDeadlineAt = null;
+    member.lastSeenAt = new Date().toISOString();
+    team.activeController = 'human';
+    team.aiStrategy = null;
+    team.aiManagerName = null;
+    room.updatedAt = member.lastSeenAt;
+    this.persistToDisk();
+    return { snapshot: this.toSnapshot(room), teamCode: team.teamCode };
+  }
 }

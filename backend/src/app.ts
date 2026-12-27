@@ -13,6 +13,7 @@ import { config } from './config';
 import { logger } from './logger';
 import { RoomError, RoomStore } from './rooms/roomStore';
 import { PlayerStore } from './players/playerStore';
+import { AuctionEngine } from './auction/auctionEngine';
 import type { AuctionSetKey, AvailabilityStatus, PlayerFilterQuery, PlayerRole } from '@shared';
 import {
   auctionRulesPatchSchema,
@@ -24,9 +25,14 @@ import {
   socketSelectTeamSchema,
 } from './rooms/validation';
 
-export function createServer(roomStore?: RoomStore, playerStore?: PlayerStore) {
+export function createServer(
+  roomStore?: RoomStore,
+  playerStore?: PlayerStore,
+  auctionEngine?: AuctionEngine
+) {
   const store = roomStore ?? new RoomStore(config.roomPersistencePath);
   const players = playerStore ?? new PlayerStore();
+  const auctions = auctionEngine ?? new AuctionEngine();
   const app = express();
 
   app.use(
@@ -275,6 +281,19 @@ export function createServer(roomStore?: RoomStore, playerStore?: PlayerStore) {
     }
   );
 
+  app.get(
+    '/api/rooms/:roomId/auction',
+    requireAuth,
+    (req: Request, res: Response, next: NextFunction) => {
+      try {
+        store.getRoomForMember(req.params.roomId, req.authUser!.userId);
+        res.json({ auction: auctions.getSnapshot(req.params.roomId) });
+      } catch (err) {
+        next(err);
+      }
+    }
+  );
+
   // Centralized error handler
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof RoomError) {
@@ -435,6 +454,173 @@ export function createServer(roomStore?: RoomStore, playerStore?: PlayerStore) {
         ack?.({ ok: false, error: message });
       }
     });
+
+    socket.on(
+      'host:start_auction',
+      (
+        payload: { roomId?: string; setOrder?: AuctionSetKey[]; maxLots?: number },
+        ack?: (resp: unknown) => void
+      ) => {
+        if (!payload?.roomId) {
+          ack?.({ ok: false, error: 'Invalid room ID.' });
+          return;
+        }
+        try {
+          const room = store.getRoomForMember(payload.roomId, user.userId);
+          if (room.hostUserId !== user.userId) {
+            ack?.({ ok: false, error: 'Only the host can start the auction.' });
+            return;
+          }
+          const seasonPlayers = players.getAllSeasonPlayers('season-2027');
+          const auctionSnap = auctions.startAuction(
+            room,
+            seasonPlayers,
+            payload.setOrder,
+            payload.maxLots
+          );
+          const updatedRoom = store.setRoomStatus(room.id, 'auction_live');
+          io.to(`room:${room.id}`).emit('room:snapshot', updatedRoom);
+          io.to(`room:${room.id}`).emit('auction:snapshot', auctionSnap);
+          ack?.({ ok: true, auction: auctionSnap, room: updatedRoom });
+        } catch (err) {
+          const message =
+            err instanceof RoomError ? err.message : 'Unable to start auction.';
+          ack?.({ ok: false, error: message });
+        }
+      }
+    );
+
+    socket.on(
+      'auction:bid',
+      (
+        payload: { roomId?: string; lotId?: string; amountLakhs?: number },
+        ack?: (resp: unknown) => void
+      ) => {
+        if (
+          !payload?.roomId ||
+          !payload?.lotId ||
+          typeof payload.amountLakhs !== 'number'
+        ) {
+          ack?.({ ok: false, error: 'Invalid bid payload.' });
+          return;
+        }
+        try {
+          const room = store.getRoomForMember(payload.roomId, user.userId);
+          const ownedTeam = room.teams.find((t) => t.ownerUserId === user.userId);
+          if (!ownedTeam) {
+            ack?.({ ok: false, error: 'You do not own a franchise in this room.' });
+            return;
+          }
+          const auctionSnap = auctions.placeBid(
+            room,
+            ownedTeam.teamCode,
+            payload.lotId,
+            Math.round(payload.amountLakhs),
+            'human'
+          );
+          io.to(`room:${room.id}`).emit('auction:snapshot', auctionSnap);
+          ack?.({ ok: true, auction: auctionSnap });
+        } catch (err) {
+          const message = err instanceof RoomError ? err.message : 'Bid rejected.';
+          socket.emit('auction:bid_rejected', { lotId: payload.lotId, reason: message });
+          ack?.({ ok: false, error: message });
+        }
+      }
+    );
+
+    socket.on('auction:ai_step', (payload: unknown, ack?: (resp: unknown) => void) => {
+      const parsed = socketRoomJoinSchema.safeParse(payload);
+      if (!parsed.success) {
+        ack?.({ ok: false, error: 'Invalid room ID.' });
+        return;
+      }
+      try {
+        const room = store.getRoomForMember(parsed.data.roomId, user.userId);
+        const result = auctions.runAiBiddingStep(room);
+        io.to(`room:${room.id}`).emit('auction:snapshot', result.snapshot);
+        ack?.({ ok: true, ...result });
+      } catch (err) {
+        const message = err instanceof RoomError ? err.message : 'AI step failed.';
+        ack?.({ ok: false, error: message });
+      }
+    });
+
+    socket.on(
+      'host:finalize_lot',
+      (payload: unknown, ack?: (resp: unknown) => void) => {
+        const parsed = socketRoomJoinSchema.safeParse(payload);
+        if (!parsed.success) {
+          ack?.({ ok: false, error: 'Invalid room ID.' });
+          return;
+        }
+        try {
+          const room = store.getRoomForMember(parsed.data.roomId, user.userId);
+          if (room.hostUserId !== user.userId) {
+            ack?.({ ok: false, error: 'Only the host can finalize a lot.' });
+            return;
+          }
+          const auctionSnap = auctions.finalizeCurrentLot(room);
+          if (auctionSnap.status === 'completed') {
+            const updatedRoom = store.setRoomStatus(room.id, 'squad_management');
+            io.to(`room:${room.id}`).emit('room:snapshot', updatedRoom);
+          }
+          io.to(`room:${room.id}`).emit('auction:snapshot', auctionSnap);
+          ack?.({ ok: true, auction: auctionSnap });
+        } catch (err) {
+          const message =
+            err instanceof RoomError ? err.message : 'Unable to finalize lot.';
+          ack?.({ ok: false, error: message });
+        }
+      }
+    );
+
+    socket.on(
+      'host:pause_auction',
+      (payload: unknown, ack?: (resp: unknown) => void) => {
+        const parsed = socketRoomJoinSchema.safeParse(payload);
+        if (!parsed.success) {
+          ack?.({ ok: false, error: 'Invalid room ID.' });
+          return;
+        }
+        try {
+          const room = store.getRoomForMember(parsed.data.roomId, user.userId);
+          if (room.hostUserId !== user.userId) {
+            ack?.({ ok: false, error: 'Only the host can pause/resume the auction.' });
+            return;
+          }
+          const auctionSnap = auctions.togglePause(room.id);
+          io.to(`room:${room.id}`).emit('auction:snapshot', auctionSnap);
+          ack?.({ ok: true, auction: auctionSnap });
+        } catch (err) {
+          const message =
+            err instanceof RoomError ? err.message : 'Unable to toggle pause.';
+          ack?.({ ok: false, error: message });
+        }
+      }
+    );
+
+    socket.on(
+      'room:reclaim_control',
+      (payload: unknown, ack?: (resp: unknown) => void) => {
+        const parsed = socketRoomJoinSchema.safeParse(payload);
+        if (!parsed.success) {
+          ack?.({ ok: false, error: 'Invalid room ID.' });
+          return;
+        }
+        try {
+          const result = store.reclaimHumanControl(parsed.data.roomId, user.userId);
+          auctions.markTemporaryTakeover(result.snapshot.id, result.teamCode, false);
+          io.to(`room:${result.snapshot.id}`).emit('room:snapshot', result.snapshot);
+          const aSnap = auctions.getSnapshot(result.snapshot.id);
+          if (aSnap) io.to(`room:${result.snapshot.id}`).emit('auction:snapshot', aSnap);
+          ack?.({ ok: true, room: result.snapshot, auction: aSnap });
+        } catch (err) {
+          const message =
+            err instanceof RoomError ? err.message : 'Unable to reclaim control.';
+          ack?.({ ok: false, error: message });
+        }
+      }
+    );
 
     socket.on('disconnect', () => {
       logger.info('socket.disconnected', { socketId: socket.id, userId: user.userId });

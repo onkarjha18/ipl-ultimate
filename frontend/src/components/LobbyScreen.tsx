@@ -1,4 +1,9 @@
-import { TOTAL_FRANCHISES, type FranchiseCode, type RoomSnapshot } from '@shared';
+import {
+  TOTAL_FRANCHISES,
+  type AuctionSnapshot,
+  type FranchiseCode,
+  type RoomSnapshot,
+} from '@shared';
 import {
   Bot,
   Check,
@@ -14,6 +19,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { useAuth } from '../context/AuthContext';
 import { createRoomSocket } from '../lib/socket';
+import { LiveAuctionPanel } from './LiveAuctionPanel';
 import { TeamSelectionPanel } from './TeamSelectionPanel';
 
 interface LobbyScreenProps {
@@ -30,6 +36,7 @@ interface SocketAck {
 export function LobbyScreen({ initialRoom, onLeave }: LobbyScreenProps) {
   const { user } = useAuth();
   const [room, setRoom] = useState<RoomSnapshot>(initialRoom);
+  const [auction, setAuction] = useState<AuctionSnapshot | null>(null);
   const [connected, setConnected] = useState(false);
   const [copied, setCopied] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -68,6 +75,14 @@ export function LobbyScreen({ initialRoom, onLeave }: LobbyScreenProps) {
 
       socket.on('team:updated', (payload: { teams: RoomSnapshot['teams'] }) => {
         setRoom((prev) => ({ ...prev, teams: payload.teams }));
+      });
+
+      socket.on('auction:snapshot', (snap: AuctionSnapshot) => {
+        setAuction(snap);
+      });
+
+      socket.on('auction:bid_rejected', (payload: { reason?: string }) => {
+        if (payload?.reason) setFeedback(payload.reason);
       });
 
       socket.on('connect_error', () => {
@@ -149,6 +164,60 @@ export function LobbyScreen({ initialRoom, onLeave }: LobbyScreenProps) {
         }
       }
     );
+  }
+
+  function handleStartAuction(maxLots?: number) {
+    if (!socketRef.current) return;
+    setFeedback(null);
+    socketRef.current.emit(
+      'host:start_auction',
+      { roomId: room.id, maxLots },
+      (resp: SocketAck) => {
+        if (!resp?.ok && resp?.error) setFeedback(resp.error);
+      }
+    );
+  }
+
+  function handlePlaceBid(lotId: string, amountLakhs: number) {
+    if (!socketRef.current) return;
+    setFeedback(null);
+    socketRef.current.emit(
+      'auction:bid',
+      { roomId: room.id, lotId, amountLakhs },
+      (resp: SocketAck) => {
+        if (!resp?.ok && resp?.error) setFeedback(resp.error);
+      }
+    );
+  }
+
+  function handleRunAiStep() {
+    if (!socketRef.current) return;
+    setFeedback(null);
+    socketRef.current.emit('auction:ai_step', { roomId: room.id }, (resp: SocketAck) => {
+      if (!resp?.ok && resp?.error) setFeedback(resp.error);
+    });
+  }
+
+  function handleFinalizeLot() {
+    if (!socketRef.current) return;
+    setFeedback(null);
+    socketRef.current.emit('host:finalize_lot', { roomId: room.id }, (resp: SocketAck) => {
+      if (!resp?.ok && resp?.error) setFeedback(resp.error);
+    });
+  }
+
+  function handleTogglePause() {
+    if (!socketRef.current) return;
+    socketRef.current.emit('host:pause_auction', { roomId: room.id }, (resp: SocketAck) => {
+      if (!resp?.ok && resp?.error) setFeedback(resp.error);
+    });
+  }
+
+  function handleReclaimControl() {
+    if (!socketRef.current) return;
+    socketRef.current.emit('room:reclaim_control', { roomId: room.id }, (resp: SocketAck) => {
+      if (!resp?.ok && resp?.error) setFeedback(resp.error);
+    });
   }
 
   return (
@@ -309,6 +378,22 @@ export function LobbyScreen({ initialRoom, onLeave }: LobbyScreenProps) {
               onLockTeams={handleLockTeams}
             />
           )}
+
+        {room.teamsLocked && user && (
+          <LiveAuctionPanel
+            room={room}
+            auction={auction}
+            currentUserId={user.id}
+            isHost={isHost}
+            connected={connected}
+            onStartAuction={handleStartAuction}
+            onPlaceBid={handlePlaceBid}
+            onRunAiStep={handleRunAiStep}
+            onFinalizeLot={handleFinalizeLot}
+            onTogglePause={handleTogglePause}
+            onReclaimControl={handleReclaimControl}
+          />
+        )}
       </div>
     </div>
   );

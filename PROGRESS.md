@@ -6,13 +6,23 @@ This file is updated at the end of every phase and milestone so you always know 
 
 ## Current Phase
 - **Phase 1: Project Architecture, Setup & Documentation** — **Complete!**
-- **Phases 2–5:** **Source Written & Uploaded to GitHub (Awaiting Node.js to Build, Test & Run Migrations)**
+- **Phases 2–7:** **Source Written & Uploaded to GitHub (Awaiting Node.js to Build & Test)**
 - **GitHub Repository:** https://github.com/onkarjha18/ipl-ultimate
-- **Next:** **Phase 6: Live Auction & Bidding** (and install Node.js LTS from https://nodejs.org to execute `npm install`, `tsc`, `vitest`, and live browser checks!).
+- **Next:** **Phase 8: Squad Management & Playing XI**, **Phase 9: Tournament & Points Table**, **Phase 10: Cricket Simulation Engine**
 
 ---
 
 ## Session Summary
+
+### 2026-12-27 — Phases 6 & 7 Source Files Created & Uploaded
+- **What we built:**
+  - `shared/src/auction.ts`: 12-set auction order, custom increment ladder, clearly labelled custom fallback base price helper, budget & takeover types.
+  - `backend/src/auction/auctionEngine.ts`: server-authoritative live auction engine with full validation (no duplicates, no self-outbid, mandatory reserve, overseas limit, unsold Round 2 return, pause/resume, sold purse deduction).
+  - `backend/src/ai/aiAuctionManager.ts`: 9-step intelligent AI bidding strategy across 5 distinct personalities + supply scarcity + Indian-slot bonus + pacing reserve.
+  - Single-authority disconnect AI takeover & safe human reclaim in `roomStore.ts` and Socket.IO handlers in `app.ts`.
+  - Automated tests: `auctionEngine.test.ts` and `aiManager.test.ts`.
+  - Frontend: `LiveAuctionPanel.tsx` integrated seamlessly inside `LobbyScreen.tsx` (Lobby → Team Selection → Live Auction on one persistent Socket.IO connection).
+- **Not yet tested:** Node.js is still not installed on this Mac, so `tsc`, `vitest`, and live multi-client testing have **not** been executed yet.
 
 ### 2026-12-27 — Phase 5 Source Files Created & Uploaded
 - **What we built:**

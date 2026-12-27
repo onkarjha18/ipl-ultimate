@@ -2,6 +2,15 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [0.7.0-dev] - 2026-12-27 (Phases 6 & 7: Live Auction & Intelligent AI — Pending Build/Test)
+### Added
+- `shared/src/auction.ts` with 12-set order, increment ladder, custom fallback base price helper, and snapshot types.
+- `backend/src/auction/auctionEngine.ts` server-authoritative auction engine with full bid/reserve/overseas/duplicate validation and unsold return rounds.
+- `backend/src/ai/aiAuctionManager.ts` 9-step intelligent AI bidding strategy across 5 personalities.
+- Single-authority disconnect AI takeover and safe human reclaim (`activateTemporaryAiTakeover`, `reclaimHumanControl`).
+- `LiveAuctionPanel.tsx` live broadcast auction UI integrated in `LobbyScreen.tsx`.
+- Automated Vitest suites: `auctionEngine.test.ts` and `aiManager.test.ts`.
+
 ## [0.5.0-dev] - 2026-12-27 (Phase 5: Real Player Database & Profiles — Pending Build/Test)
 ### Added
 - `database/migrations/001_initial_schema.sql` full PostgreSQL/Supabase relational schema.
