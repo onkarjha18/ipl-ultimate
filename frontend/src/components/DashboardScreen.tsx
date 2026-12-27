@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Database,
   Gamepad2,
-  Gavel,
   LogIn,
   PlusCircle,
   Settings,
@@ -17,18 +16,6 @@ interface DashboardScreenProps {
 }
 
 const UPCOMING_MODULES = [
-  {
-    phase: 'Phase 6–7',
-    icon: Gavel,
-    title: 'Live Auction & AI Managers',
-    desc: 'Server-validated bids, countdowns, unsold rounds, smart AI & takeover.',
-  },
-  {
-    phase: 'Phase 8–10',
-    icon: Trophy,
-    title: 'Squads, Tournament & Match Sim',
-    desc: 'Playing XI, fixtures, points table, NRR, Caps, playoffs & ball-by-ball engine.',
-  },
   {
     phase: 'Phase 11–13',
     icon: Gamepad2,
@@ -84,6 +71,14 @@ export function DashboardScreen({ onNavigate }: DashboardScreenProps) {
           >
             <Database className="h-4 w-4" />
             Player Database
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('season')}
+            className="flex items-center gap-2 rounded-xl border border-purple-500/40 bg-purple-500/15 px-4 py-2.5 text-sm font-semibold text-purple-200 transition hover:bg-purple-500/25"
+          >
+            <Trophy className="h-4 w-4" />
+            Tournament Sim
           </button>
           <button
             type="button"

@@ -14,6 +14,8 @@ import { logger } from './logger';
 import { RoomError, RoomStore } from './rooms/roomStore';
 import { PlayerStore } from './players/playerStore';
 import { AuctionEngine } from './auction/auctionEngine';
+import { buildAiPlayingXI } from './squad/squadManager';
+import { runCompleteTournament } from './tournament/tournamentEngine';
 import type { AuctionSetKey, AvailabilityStatus, PlayerFilterQuery, PlayerRole } from '@shared';
 import {
   auctionRulesPatchSchema,
@@ -293,6 +295,38 @@ export function createServer(
       }
     }
   );
+
+  app.post('/api/tournament/demo-simulate', (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const body = (req.body ?? {}) as {
+        format?: 'single_round_robin' | 'double_round_robin';
+        oversPerInnings?: number;
+        seed?: number;
+      };
+      const allPlayers = players.getAllSeasonPlayers('season-2027');
+      const indian = allPlayers.filter((p) => p.isIndian);
+      const overseas = allPlayers.filter((p) => !p.isIndian);
+
+      // Deal balanced 15-player sample squads across all 10 franchises so demo season runs immediately
+      const teamXIs = FRANCHISES.map((f, idx) => {
+        const squad = [
+          ...indian.filter((_, i) => i % 10 === idx).slice(0, 10),
+          ...overseas.filter((_, i) => i % 10 === idx).slice(0, 5),
+        ];
+        return buildAiPlayingXI(f.code, squad, 4);
+      });
+
+      const snapshot = runCompleteTournament(
+        teamXIs,
+        body.format === 'double_round_robin' ? 'double_round_robin' : 'single_round_robin',
+        Math.max(1, Math.min(20, Number(body.oversPerInnings ?? 20))),
+        typeof body.seed === 'number' ? Math.round(body.seed) : Math.floor(Math.random() * 100000)
+      );
+      res.json({ tournament: snapshot });
+    } catch (err) {
+      next(err);
+    }
+  });
 
   // Centralized error handler
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

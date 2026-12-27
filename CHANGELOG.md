@@ -2,6 +2,13 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [0.10.0] - 2026-12-27 (Phases 8–10: Squad, Tournament & Ball-by-Ball Match Engine — Verified)
+### Added
+- `shared/src/tournament.ts`, `backend/src/squad/squadManager.ts`, `backend/src/match/cricketEngine.ts`, `backend/src/tournament/tournamentEngine.ts`.
+- `POST /api/tournament/demo-simulate` endpoint simulating full 10-team league + playoffs from the real starter player pool.
+- `frontend/src/components/SeasonHubScreen.tsx` with Champion, Orange/Purple Cap, MVP, Points Table with NRR, Playoff Bracket, and Match Scorecard modal.
+- Tests: `squadAndTournament.test.ts` and `cricketEngine.test.ts` (all 7/7 files, 18/18 tests passing; clean frontend & backend builds).
+
 ## [0.7.1] - 2026-12-27 (Verified Build & Test Pass for Phases 2–7)
 ### Fixed & Verified
 - Added `backend/vitest.config.ts` with `@shared` path alias.

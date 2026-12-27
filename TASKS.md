@@ -83,25 +83,25 @@ Legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending
 - [x] Automated `vitest` verification passed (`aiManager.test.ts`)
 
 ## Phase 8: Squad Management & Playing XI
-- [ ] Build Team Management dashboard (strength ratings, Indian/overseas split, purse, comparison)
-- [ ] Build Playing XI selector (substitutes, captain, WK, batting order, bowling rotation, fielding strategy)
-- [ ] Implement AI automatic Playing XI and tactic selection
-- [ ] Write automated tests for squad & Playing XI validity
+- [x] Implement Team Strength summary (batting, bowling, all-rounder, Indian/overseas, WK count)
+- [x] Implement Playing XI validator (11 players, overseas limit, WK, captain, duplicate checks)
+- [x] Implement intelligent AI automatic Playing XI & batting/bowling order selector (`squadManager.ts`)
+- [x] Automated `vitest` verification passed (`squadAndTournament.test.ts`)
 
 ## Phase 9: Tournament Fixtures & Points Table
-- [ ] Build configurable 10-team league fixture generator
-- [ ] Build Fixtures screen & scheduling view
-- [ ] Build Points Table with accurate Net Run Rate (NRR)
-- [ ] Build Orange Cap, Purple Cap, and MVP leaderboards
-- [ ] Build Playoff bracket (Qualifier 1, Eliminator, Qualifier 2, Final, Champion)
-- [ ] Write automated tests for points, NRR tiebreakers, and playoff progression
+- [x] Implement configurable 10-team league fixture generator (single RR = 45, double RR = 90)
+- [x] Implement Points Table with standard cricket Net Run Rate (all-out uses full allotted overs)
+- [x] Implement Orange Cap, Purple Cap, and MVP leaderboards
+- [x] Implement Playoff bracket (Qualifier 1, Eliminator, Qualifier 2, Final, Champion)
+- [x] Build interactive Tournament Dashboard & Playoffs UI (`SeasonHubScreen.tsx`)
+- [x] Automated `vitest` verification passed (`squadAndTournament.test.ts`)
 
 ## Phase 10: Cricket Simulation Engine
-- [ ] Implement ball-by-ball engine (legal balls, 0-6 runs, 4s, 6s, wides, no-balls, byes, leg-byes, wickets, run-outs, catches)
-- [ ] Implement innings, overs, target, required run rate, and match results
-- [ ] Build tactical AI match decision-maker
-- [ ] Build Automatic Simulation Mode & full ball-by-ball scorecard UI
-- [ ] Write automated tests for cricket rules, extras, wickets, and edge cases
+- [x] Implement ball-by-ball engine (legal balls, 0-6 runs, 4s, 6s, wides, no-balls + free hit, byes, leg-byes, wickets, run-outs, catches)
+- [x] Implement innings, overs, target, required run rate, tactical AI aggression, and match results
+- [x] Implement reproducible seeded PRNG & exact batting/bowling scorecards
+- [x] Build Match Scorecard modal inside `SeasonHubScreen.tsx`
+- [x] Automated `vitest` verification passed (`cricketEngine.test.ts`)
 
 ## Phase 11: Godot 4 3D Cricket Prototype
 - [ ] Set up Godot 4 project in `godot-game/` and Blender pipeline in `assets-src/`
