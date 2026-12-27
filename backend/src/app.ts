@@ -328,6 +328,74 @@ export function createServer(
     }
   });
 
+  app.get('/api/matches/demo/godot-bundle', (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const overs = Math.max(1, Math.min(20, Number(req.query.overs ?? 1)));
+      const pitchType =
+        req.query.pitch === 'flat' || req.query.pitch === 'pace' || req.query.pitch === 'spin'
+          ? req.query.pitch
+          : 'balanced';
+
+      const allPlayers = players.getAllSeasonPlayers('season-2027');
+      const indian = allPlayers.filter((p) => p.isIndian);
+      const overseas = allPlayers.filter((p) => !p.isIndian);
+
+      const homeXI = buildAiPlayingXI(
+        FRANCHISES[0].code,
+        [...indian.slice(0, 10), ...overseas.slice(0, 5)],
+        4
+      );
+      const awayXI = buildAiPlayingXI(
+        FRANCHISES[1].code,
+        [...indian.slice(10, 20), ...overseas.slice(5, 10)],
+        4
+      );
+
+      res.json({
+        matchId: 'demo-godot-match',
+        mode: 'manual_3d',
+        oversPerInnings: overs,
+        source: 'live_backend',
+        venue: {
+          name: 'Original Floodlit Stadium',
+          pitchType,
+        },
+        teams: {
+          home: {
+            code: FRANCHISES[0].code,
+            name: FRANCHISES[0].name,
+            primaryColor: FRANCHISES[0].primaryColor,
+            secondaryColor: FRANCHISES[0].secondaryColor,
+            playingXI: homeXI.playingXI.map((p) => ({
+              externalRef: p.externalRef,
+              name: p.fullName,
+              role: p.primaryRole,
+              battingRating: p.battingRating,
+              bowlingRating: p.bowlingRating,
+              fieldingRating: p.fieldingRating,
+            })),
+          },
+          away: {
+            code: FRANCHISES[1].code,
+            name: FRANCHISES[1].name,
+            primaryColor: FRANCHISES[1].primaryColor,
+            secondaryColor: FRANCHISES[1].secondaryColor,
+            playingXI: awayXI.playingXI.map((p) => ({
+              externalRef: p.externalRef,
+              name: p.fullName,
+              role: p.primaryRole,
+              battingRating: p.battingRating,
+              bowlingRating: p.bowlingRating,
+              fieldingRating: p.fieldingRating,
+            })),
+          },
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
   // Centralized error handler
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof RoomError) {

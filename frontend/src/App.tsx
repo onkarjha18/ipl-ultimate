@@ -6,6 +6,7 @@ import { DashboardScreen } from './components/DashboardScreen';
 import { FranchisesScreen } from './components/FranchisesScreen';
 import { JoinRoomScreen } from './components/JoinRoomScreen';
 import { LobbyScreen } from './components/LobbyScreen';
+import { Match3DLaunchScreen } from './components/Match3DLaunchScreen';
 import { Navbar, type AppView } from './components/Navbar';
 import { PlayerDatabaseScreen } from './components/PlayerDatabaseScreen';
 import { SeasonHubScreen } from './components/SeasonHubScreen';
@@ -52,6 +53,7 @@ function AppShell() {
         {view === 'franchises' && <FranchisesScreen />}
         {view === 'players' && <PlayerDatabaseScreen />}
         {view === 'season' && <SeasonHubScreen />}
+        {view === 'match_3d' && <Match3DLaunchScreen />}
         {view === 'settings' && <SettingsScreen />}
         {view === 'create_room' && (
           <CreateRoomScreen

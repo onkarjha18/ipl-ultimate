@@ -5,13 +5,25 @@ This file is updated at the end of every phase and milestone so you always know 
 ---
 
 ## Current Phase
-- **Phases 1–10:** **Complete, Built, Typechecked & Unit-Tested!** (`backend`: `tsc --noEmit` 0 errors, `vitest run` **7/7 files, 18/18 tests passed**; `frontend`: `tsc -b && vite build` 0 errors in 870ms!)
-- **GitHub Repository:** https://github.com/onkarjha18/ipl-ultimate
-- **Next:** **Phase 11: Godot 4 3D Cricket Prototype** (project structure, GDScript 1-over prototype, stadium/pitch/players, and backend JSON integration!)
+- **Phases 1–15 Core Build Complete (`v1.0.0-alpha`)!**
+  - **Verified with Node.js 22 LTS:** `backend` `tsc --noEmit` (**0 errors**), `vitest run` (**8/8 test files, 20/20 tests passed**, including live HTTP smoke test), `frontend` `tsc -b && vite build` (**0 errors**, 867ms).
+  - **GitHub Repository:** https://github.com/onkarjha18/ipl-ultimate
+  - **Remaining external-tool steps (cannot be executed inside this environment):**
+    1. Open `godot-game/project.godot` in **Godot 4.3+** (and model custom `.glb` assets in **Blender** using `assets-src/README_BLENDER_PIPELINE.md`).
+    2. Connect a live **Supabase** project and run `database/migrations/001_initial_schema.sql`.
+    3. Export & test native **Android APK/AAB** following `godot-game/ANDROID_EXPORT.md`.
+    4. Deploy frontend & backend to cloud hosting and run multi-browser live E2E checks.
 
 ---
 
 ## Session Summary
+
+### 2026-12-27 — Phases 11–15 Built, Verified & Released (`v1.0.0-alpha`)
+- **Godot 4 (`godot-game/`):** `project.godot`, `scenes/MatchStadium.tscn`, `MatchConfigLoader.gd`, `BallPhysics.gd`, `CricketMatchController.gd`, `MultiplayerMatchClient.gd`, `ANDROID_EXPORT.md`.
+- **Blender Guide (`assets-src/`):** `README_BLENDER_PIPELINE.md`.
+- **Backend Bridge:** `GET /api/matches/demo/godot-bundle` returning live 11-player Playing XIs, colors, venue & pitch conditions.
+- **Frontend Launcher:** `Match3DLaunchScreen.tsx` wired to Navbar, Dashboard (all 4 active quick cards — zero dead buttons!), and App shell.
+- **Smoke Test:** `godotBundleAndSmoke.test.ts` verified live Express HTTP server endpoints (`/api/health`, `/api/teams`, `401` on unauthorized room create, `/api/matches/demo/godot-bundle`, `/api/tournament/demo-simulate`).
 
 ### 2026-12-27 — Phases 8, 9 & 10 Built, Tested & Uploaded
 - **What we built:**

@@ -15,12 +15,40 @@ interface DashboardScreenProps {
   onNavigate: (view: AppView) => void;
 }
 
-const UPCOMING_MODULES = [
+const ACTIVE_QUICK_CARDS: {
+  view: AppView;
+  badge: string;
+  icon: typeof Gamepad2;
+  title: string;
+  desc: string;
+}[] = [
   {
-    phase: 'Phase 11–13',
+    view: 'create_room',
+    badge: 'Phases 3–4, 6–7',
+    icon: PlusCircle,
+    title: 'Multiplayer Room & Live Auction',
+    desc: 'Host a private room, pick from 10 franchises, lock teams for AI, and bid live.',
+  },
+  {
+    view: 'players',
+    badge: 'Phase 5',
+    icon: Database,
+    title: 'Capped & Uncapped Player DB',
+    desc: 'Browse 195 real Indian & overseas cricketers, 16 countries, and CSV/JSON import.',
+  },
+  {
+    view: 'season',
+    badge: 'Phases 8–10',
+    icon: Trophy,
+    title: 'Tournament & Match Simulator',
+    desc: 'Simulate 10-team league + playoffs with NRR, Orange/Purple Caps, MVP & scorecards.',
+  },
+  {
+    view: 'match_3d',
+    badge: 'Phases 11–14',
     icon: Gamepad2,
-    title: 'Godot 4 3D Cricket Game',
-    desc: '1-over prototype scaling to full T20 and multiplayer 3D matches.',
+    title: 'Godot 4 3D Match Launcher',
+    desc: 'Inspect the live godot-bundle JSON, pitch/overs setup, and Android export guide.',
   },
 ];
 
@@ -138,34 +166,36 @@ export function DashboardScreen({ onNavigate }: DashboardScreenProps) {
 
       <section className="mt-8">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-xl font-bold text-white">Upcoming Game Modules</h2>
-          <span className="text-xs text-slate-400">Unlocked step-by-step per roadmap</span>
+          <h2 className="font-display text-xl font-bold text-white">Game Modules</h2>
+          <span className="text-xs text-emerald-300">All web modules active</span>
         </div>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {UPCOMING_MODULES.map((mod) => {
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {ACTIVE_QUICK_CARDS.map((mod) => {
             const Icon = mod.icon;
             return (
-              <div
+              <button
                 key={mod.title}
-                className="stadium-card flex flex-col justify-between p-5 opacity-90"
+                type="button"
+                onClick={() => onNavigate(mod.view)}
+                className="stadium-card flex flex-col justify-between p-5 text-left transition hover:-translate-y-0.5 hover:border-gold-400/50"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">
-                      {mod.phase}
+                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+                      {mod.badge}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-white">{mod.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{mod.desc}</p>
+                  <h3 className="mt-4 font-display text-base font-bold text-white">{mod.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{mod.desc}</p>
                 </div>
-                <div className="mt-4 text-xs font-medium uppercase tracking-wider text-slate-500">
-                  Scheduled in roadmap (not yet active)
+                <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-gold-400">
+                  Open Module <ArrowRight className="h-3.5 w-3.5" />
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>

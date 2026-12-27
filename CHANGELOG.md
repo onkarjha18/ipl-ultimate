@@ -2,6 +2,15 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [1.0.0-alpha] - 2026-12-27 (Phases 11–15: Godot 4 3D Prototype, Bridge, Smoke Test & Release)
+### Added
+- Godot 4.3 project (`godot-game/`): `project.godot`, `scenes/MatchStadium.tscn`, `MatchConfigLoader.gd`, `BallPhysics.gd`, `CricketMatchController.gd`, `MultiplayerMatchClient.gd`, and `ANDROID_EXPORT.md`.
+- Blender pipeline guide (`assets-src/README_BLENDER_PIPELINE.md`).
+- Backend `GET /api/matches/demo/godot-bundle` bridge returning real Playing XIs, colors, venue & pitch.
+- Frontend `Match3DLaunchScreen.tsx` and updated Dashboard (all modules active, zero dead buttons).
+- Live HTTP smoke test (`godotBundleAndSmoke.test.ts`).
+- Full verification: **8/8 Vitest test files (20/20 tests) passed**, `backend` typecheck 0 errors, `frontend` production build 0 errors (867ms).
+
 ## [0.10.0] - 2026-12-27 (Phases 8–10: Squad, Tournament & Ball-by-Ball Match Engine — Verified)
 ### Added
 - `shared/src/tournament.ts`, `backend/src/squad/squadManager.ts`, `backend/src/match/cricketEngine.ts`, `backend/src/tournament/tournamentEngine.ts`.

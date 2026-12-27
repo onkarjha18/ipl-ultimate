@@ -1,4 +1,4 @@
-import { Menu, Shield, LogOut, Settings, Home, Users, Database, Trophy, X } from 'lucide-react';
+import { Menu, Shield, LogOut, Settings, Home, Users, Database, Trophy, Gamepad2, X } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
@@ -9,6 +9,7 @@ export type AppView =
   | 'franchises'
   | 'players'
   | 'season'
+  | 'match_3d'
   | 'settings'
   | 'create_room'
   | 'join_room'
@@ -26,16 +27,18 @@ export function Navbar({ currentView, onNavigate }: NavbarProps) {
   const navItems: { id: AppView; label: string; icon: typeof Home }[] = user
     ? [
         { id: 'dashboard', label: 'Dashboard', icon: Home },
-        { id: 'franchises', label: '10 Franchises', icon: Users },
+        { id: 'franchises', label: 'Franchises', icon: Users },
         { id: 'players', label: 'Players', icon: Database },
         { id: 'season', label: 'Tournament', icon: Trophy },
+        { id: 'match_3d', label: '3D Match', icon: Gamepad2 },
         { id: 'settings', label: 'Settings', icon: Settings },
       ]
     : [
         { id: 'welcome', label: 'Home', icon: Home },
-        { id: 'franchises', label: '10 Franchises', icon: Users },
+        { id: 'franchises', label: 'Franchises', icon: Users },
         { id: 'players', label: 'Players', icon: Database },
         { id: 'season', label: 'Tournament', icon: Trophy },
+        { id: 'match_3d', label: '3D Match', icon: Gamepad2 },
         { id: 'settings', label: 'Settings', icon: Settings },
       ];
 
