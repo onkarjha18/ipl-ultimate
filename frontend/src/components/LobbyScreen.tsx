@@ -1,5 +1,6 @@
 import {
   TOTAL_FRANCHISES,
+  type AuctionSetKey,
   type AuctionSnapshot,
   type FranchiseCode,
   type RoomSnapshot,
@@ -166,12 +167,16 @@ export function LobbyScreen({ initialRoom, onLeave }: LobbyScreenProps) {
     );
   }
 
-  function handleStartAuction(maxLots?: number) {
+  function handleStartAuction(options?: { maxLots?: number; setOrder?: AuctionSetKey[] }) {
     if (!socketRef.current) return;
     setFeedback(null);
     socketRef.current.emit(
       'host:start_auction',
-      { roomId: room.id, maxLots },
+      {
+        roomId: room.id,
+        maxLots: options?.maxLots,
+        setOrder: options?.setOrder,
+      },
       (resp: SocketAck) => {
         if (!resp?.ok && resp?.error) setFeedback(resp.error);
       }

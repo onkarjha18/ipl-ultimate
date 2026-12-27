@@ -1,15 +1,27 @@
 import {
   AUCTION_SET_LABELS,
   CAP_STATUS_LABELS,
+  DEFAULT_AUCTION_SET_ORDER,
   FRANCHISES,
   ROLE_LABELS,
   countryToFlagEmoji,
   formatLakhsToDisplay,
   getRequiredNextBidLakhs,
+  type AuctionSetKey,
   type AuctionSnapshot,
   type RoomSnapshot,
 } from '@shared';
-import { Bot, Clock, Gavel, Pause, Play, ShieldAlert, Sparkles } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  Bot,
+  Clock,
+  Gavel,
+  Pause,
+  Play,
+  ShieldAlert,
+  Sparkles,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { FranchiseCrest } from './FranchiseCrest';
 
@@ -19,7 +31,7 @@ interface LiveAuctionPanelProps {
   currentUserId: string;
   isHost: boolean;
   connected: boolean;
-  onStartAuction: (maxLots?: number) => void;
+  onStartAuction: (options?: { maxLots?: number; setOrder?: AuctionSetKey[] }) => void;
   onPlaceBid: (lotId: string, amountLakhs: number) => void;
   onRunAiStep: () => void;
   onFinalizeLot: () => void;
@@ -41,6 +53,18 @@ export function LiveAuctionPanel({
   onReclaimControl,
 }: LiveAuctionPanelProps) {
   const [secondsLeft, setSecondsLeft] = useState<number>(0);
+  const [customSetOrder, setCustomSetOrder] = useState<AuctionSetKey[]>([
+    ...DEFAULT_AUCTION_SET_ORDER,
+  ]);
+
+  function moveSet(index: number, delta: -1 | 1) {
+    const target = index + delta;
+    if (target < 0 || target >= customSetOrder.length) return;
+    const copy = [...customSetOrder];
+    const [item] = copy.splice(index, 1);
+    copy.splice(target, 0, item);
+    setCustomSetOrder(copy);
+  }
 
   const myTeam = room.teams.find((t) => t.ownerUserId === currentUserId);
   const myBudget = auction?.teamBudgets.find((b) => b.teamCode === myTeam?.teamCode);
@@ -79,7 +103,7 @@ export function LiveAuctionPanel({
               <button
                 type="button"
                 disabled={!connected}
-                onClick={() => onStartAuction(25)}
+                onClick={() => onStartAuction({ maxLots: 25, setOrder: customSetOrder })}
                 className="inline-flex items-center gap-2 rounded-xl border border-gold-500/40 bg-gold-500/15 px-4 py-2.5 text-sm font-semibold text-gold-300 hover:bg-gold-500/25 disabled:opacity-50"
               >
                 <Sparkles className="h-4 w-4" />
@@ -88,7 +112,7 @@ export function LiveAuctionPanel({
               <button
                 type="button"
                 disabled={!connected}
-                onClick={() => onStartAuction()}
+                onClick={() => onStartAuction({ setOrder: customSetOrder })}
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 px-5 py-2.5 text-sm font-bold text-stadium-950 hover:brightness-110 disabled:opacity-50"
               >
                 <Gavel className="h-4 w-4" />
@@ -97,6 +121,47 @@ export function LiveAuctionPanel({
             </div>
           )}
         </div>
+
+        {isHost && (
+          <div className="mt-5 border-t border-white/10 pt-4">
+            <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
+              Customize Auction Set Order (12 Sets)
+            </div>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {customSetOrder.map((setKey, idx) => (
+                <div
+                  key={setKey}
+                  className="flex items-center justify-between rounded-xl border border-white/10 bg-stadium-900/70 px-3 py-2 text-xs"
+                >
+                  <span className="truncate text-slate-200">
+                    <strong className="mr-1.5 text-gold-400">{idx + 1}.</strong>
+                    {AUCTION_SET_LABELS[setKey]}
+                  </span>
+                  <div className="ml-2 flex shrink-0 gap-1">
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={() => moveSet(idx, -1)}
+                      aria-label={`Move ${AUCTION_SET_LABELS[setKey]} up`}
+                      className="rounded border border-white/10 p-1 text-slate-300 hover:bg-white/10 disabled:opacity-30"
+                    >
+                      <ArrowUp className="h-3 w-3" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === customSetOrder.length - 1}
+                      onClick={() => moveSet(idx, 1)}
+                      aria-label={`Move ${AUCTION_SET_LABELS[setKey]} down`}
+                      className="rounded border border-white/10 p-1 text-slate-300 hover:bg-white/10 disabled:opacity-30"
+                    >
+                      <ArrowDown className="h-3 w-3" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     );
   }

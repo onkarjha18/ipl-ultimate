@@ -24,7 +24,7 @@ export function PlayerDatabaseScreen() {
   const { user } = useAuth();
   const [seasons, setSeasons] = useState<SeasonRecord[]>([]);
   const [seasonId, setSeasonId] = useState('season-2027');
-  const [dataSourceMode, setDataSourceMode] = useState<'server' | 'offline'>('offline');
+  const [dataSourceMode, setDataSourceMode] = useState<'server' | 'supabase' | 'offline'>('offline');
   const [players, setPlayers] = useState<PlayerRecord[]>([]);
   const [countries, setCountries] = useState<string[]>([]);
   const [total, setTotal] = useState(0);
@@ -49,6 +49,10 @@ export function PlayerDatabaseScreen() {
     void fetchSeasonsWithFallback().then((res) => {
       setSeasons(res.seasons);
       setDataSourceMode(res.source);
+      if (res.seasons.length > 0 && !res.seasons.some((s) => s.id === seasonId)) {
+        const latest = res.seasons[res.seasons.length - 1];
+        setSeasonId(latest.id);
+      }
     });
   }, []);
 
@@ -116,14 +120,16 @@ export function PlayerDatabaseScreen() {
             </span>
             <span
               className={`rounded-full px-3 py-0.5 text-[11px] font-semibold ${
-                dataSourceMode === 'server'
+                dataSourceMode === 'server' || dataSourceMode === 'supabase'
                   ? 'bg-emerald-500/15 text-emerald-300'
                   : 'bg-amber-500/15 text-amber-300'
               }`}
             >
               {dataSourceMode === 'server'
                 ? 'Live Backend Pool'
-                : 'Offline Sample Pool (No Fake Stats)'}
+                : dataSourceMode === 'supabase'
+                  ? 'Live Supabase Postgres'
+                  : 'Offline Sample Pool (No Fake Stats)'}
             </span>
           </div>
           <h1 className="mt-2 font-display text-3xl font-bold text-white">

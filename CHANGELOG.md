@@ -2,6 +2,13 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [1.1.0] - 2026-12-27 (Live Supabase Player Reads, 12-Set Auction Reorder & Android Touch Controls)
+### Added
+- Live **Supabase Postgres** public reads fallback inside `frontend/src/lib/playerApi.ts` (`Live Supabase Postgres` badge in `PlayerDatabaseScreen.tsx`) so deployed web clients read real seasons & 195 players directly from Supabase even when the Node backend is offline.
+- Host **12-Set Auction Order customizer** (`↑ / ↓` buttons) inside `LiveAuctionPanel.tsx`, passing `setOrder` directly to `host:start_auction`.
+- Godot 4 **Android on-screen touch controls** (`godot-game/scripts/TouchControls.gd` wired into `MatchStadium.tscn`).
+- Verified `frontend` build (`0 errors`, 874ms) and `backend` typecheck (`0 errors`).
+
 ## [1.0.3] - 2026-12-27 (Production Deployment Kit & Docker Runtime Fix)
 ### Added & Fixed
 - Fixed backend production `start` script (`tsx src/server.ts`) and moved `tsx` to runtime `dependencies` so `@shared` resolves properly outside dev mode.

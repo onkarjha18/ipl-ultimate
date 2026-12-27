@@ -19,6 +19,12 @@ This file is updated at the end of every phase and milestone so you always know 
 
 ## Session Summary
 
+### 2026-12-27 — `v1.1.0` Feature Upgrades
+- Connected `frontend/src/lib/playerApi.ts` directly to live Supabase Postgres (`auction_seasons`, `season_players`, `players`) with graceful offline fallback.
+- Added customizable **12-Set Auction Order** (`↑ / ↓` reordering) for the room host inside `LiveAuctionPanel.tsx`.
+- Added Godot 4 native **Android on-screen touch controls** (`TouchControls.gd` wired into `MatchStadium.tscn`).
+- Verified `frontend` build (`0 errors`, 874ms) and `backend` typecheck (`0 errors`).
+
 ### 2026-12-27 — Production Deployment Kit (`v1.0.3`)
 - Fixed `backend/package.json` `start` script (`tsx src/server.ts`) so `@shared` resolves cleanly in production containers (caught during `tsc` `dist/` inspection).
 - Added `backend/Dockerfile`, `render.yaml`, and `DEPLOYMENT.md` for one-click backend hosting + Vercel frontend setup.

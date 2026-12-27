@@ -47,7 +47,7 @@ function getOfflinePlayers(seasonId: string): PlayerRecord[] {
 
 export async function fetchSeasonsWithFallback(): Promise<{
   seasons: SeasonRecord[];
-  source: 'server' | 'offline';
+  source: 'server' | 'supabase' | 'offline';
 }> {
   try {
     const res = await fetch(`${API_BASE_URL}/api/seasons`);
@@ -56,15 +56,36 @@ export async function fetchSeasonsWithFallback(): Promise<{
       return { seasons: data.seasons, source: 'server' };
     }
   } catch {
-    // Fall back cleanly to shipped offline sample pool.
+    // Fall back to live Supabase Postgres public read, then offline seed.
   }
+
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from('auction_seasons')
+      .select('id, year_label, name, is_official_rules, created_at')
+      .order('year_label', { ascending: true });
+    if (!error && data && data.length > 0) {
+      return {
+        source: 'supabase',
+        seasons: data.map((row) => ({
+          id: row.id as string,
+          yearLabel: row.year_label as string,
+          name: row.name as string,
+          isOfficialRules: Boolean(row.is_official_rules),
+          playerCount: (starterSeed as unknown[]).length,
+          createdAt: row.created_at as string,
+        })),
+      };
+    }
+  }
+
   return { seasons: OFFLINE_SEASONS, source: 'offline' };
 }
 
 export async function fetchPlayersWithFallback(
   seasonId: string,
   filter: PlayerFilterQuery
-): Promise<PlayerListResponse & { source: 'server' | 'offline' }> {
+): Promise<PlayerListResponse & { source: 'server' | 'supabase' | 'offline' }> {
   const params = new URLSearchParams();
   if (filter.search) params.set('search', filter.search);
   if (filter.segment) params.set('segment', filter.segment);
@@ -95,10 +116,70 @@ export async function fetchPlayersWithFallback(
       return { ...data, source: 'server' };
     }
   } catch {
-    // Filter locally from offline starter seed.
+    // Fall back to live Supabase Postgres public read, then offline seed.
   }
 
-  const all = getOfflinePlayers(seasonId);
+  let all: PlayerRecord[] = getOfflinePlayers(seasonId);
+  let resolvedSource: 'supabase' | 'offline' = 'offline';
+
+  if (isSupabaseConfigured && supabase && !seasonId.startsWith('season-')) {
+    const { data, error } = await supabase
+      .from('season_players')
+      .select(
+        `id, season_id, pool_type, cap_status, intl_matches_test, intl_matches_odi, intl_matches_t20i,
+         auction_set, base_price_lakhs, availability_status, overall_rating, batting_rating,
+         bowling_rating, fielding_rating, verification_status, data_source, last_verified_at,
+         players!inner (
+           external_ref, full_name, country, nationality, is_indian, primary_role,
+           bowling_subtype, batting_style, bowling_style, date_of_birth, domestic_teams,
+           previous_ipl_teams, photo_url, is_licensed_photo
+         )`
+      )
+      .eq('season_id', seasonId);
+
+    if (!error && data && data.length > 0) {
+      resolvedSource = 'supabase';
+      all = data.map((row) => {
+        const p = (Array.isArray(row.players) ? row.players[0] : row.players) as Record<string, unknown>;
+        return {
+          id: row.id as string,
+          externalRef: p.external_ref as string,
+          seasonId: row.season_id as string,
+          fullName: p.full_name as string,
+          country: p.country as string,
+          nationality: p.nationality as string,
+          isIndian: Boolean(p.is_indian),
+          capStatus: row.cap_status as PlayerRecord['capStatus'],
+          primaryRole: p.primary_role as PlayerRecord['primaryRole'],
+          bowlingSubtype: (p.bowling_subtype as PlayerRecord['bowlingSubtype']) ?? 'none',
+          battingStyle: (p.batting_style as string | null) ?? null,
+          bowlingStyle: (p.bowling_style as string | null) ?? null,
+          dateOfBirth: (p.date_of_birth as string | null) ?? null,
+          intlAppearances: {
+            test: (row.intl_matches_test as number | null) ?? null,
+            odi: (row.intl_matches_odi as number | null) ?? null,
+            t20i: (row.intl_matches_t20i as number | null) ?? null,
+          },
+          domesticTeams: (p.domestic_teams as string[]) ?? [],
+          previousIplTeams: (p.previous_ipl_teams as string[]) ?? [],
+          auctionSet: row.auction_set as PlayerRecord['auctionSet'],
+          basePriceLakhs: (row.base_price_lakhs as number | null) ?? null,
+          availabilityStatus: row.availability_status as PlayerRecord['availabilityStatus'],
+          poolType: row.pool_type as PlayerRecord['poolType'],
+          overallRating: (row.overall_rating as number | null) ?? null,
+          battingRating: (row.batting_rating as number | null) ?? null,
+          bowlingRating: (row.bowling_rating as number | null) ?? null,
+          fieldingRating: (row.fielding_rating as number | null) ?? null,
+          photoUrl: (p.photo_url as string | null) ?? null,
+          isLicensedPhoto: Boolean(p.is_licensed_photo),
+          verificationStatus: row.verification_status as PlayerRecord['verificationStatus'],
+          dataSource: row.data_source as string,
+          lastVerifiedAt: (row.last_verified_at as string | null) ?? null,
+        };
+      });
+    }
+  }
+
   const countries = Array.from(new Set(all.map((p) => p.country))).sort();
   const q = filter.search?.trim().toLowerCase() ?? '';
 
@@ -153,7 +234,7 @@ export async function fetchPlayersWithFallback(
     page,
     pageSize,
     countries,
-    source: 'offline',
+    source: resolvedSource,
   };
 }
 

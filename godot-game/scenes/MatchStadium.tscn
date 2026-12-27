@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/CricketMatchController.gd" id="1_ctrl"]
 [ext_resource type="Script" path="res://scripts/BallPhysics.gd" id="2_ball"]
+[ext_resource type="Script" path="res://scripts/TouchControls.gd" id="3_touch"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_Outfield"]
 albedo_color = Color(0.11, 0.44, 0.16, 1)
@@ -93,3 +94,7 @@ text = "CSK  0/0  (0.0/1 ov)"
 
 [node name="CommentaryLabel" type="Label" parent="HUD/Panel"]
 text = "Press SPACE to bowl and swing!"
+
+[node name="TouchControls" type="CanvasLayer" parent="." node_paths=PackedStringArray("controller")]
+script = ExtResource("3_touch")
+controller = NodePath("..")
