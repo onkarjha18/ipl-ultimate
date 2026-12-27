@@ -85,7 +85,12 @@ describe('AuctionEngine (Phase 6)', () => {
 
     let room = store.createRoom(makeUser(1), {
       name: 'Overseas Cap Test',
-      rules: { maxOverseasSquad: 1, minSquadSize: 2, startingPurseLakhs: 1000 },
+      rules: {
+        maxOverseasSquad: 1,
+        maxOverseasPlayingXI: 1,
+        minSquadSize: 2,
+        startingPurseLakhs: 1000,
+      },
     });
     store.advanceToTeamSelection(room.id, 'u-1');
     store.selectTeam(room.id, 'u-1', 'RCB');

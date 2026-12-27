@@ -10,6 +10,7 @@ function isConfiguredValue(value: string | undefined): value is string {
 export const isSupabaseConfigured =
   isConfiguredValue(supabaseUrl) && isConfiguredValue(supabaseAnonKey);
 
-export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey)
-  : null;
+export const supabase: SupabaseClient | null =
+  isConfiguredValue(supabaseUrl) && isConfiguredValue(supabaseAnonKey)
+    ? createClient(supabaseUrl, supabaseAnonKey)
+    : null;

@@ -2,6 +2,13 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [0.7.1] - 2026-12-27 (Verified Build & Test Pass for Phases 2–7)
+### Fixed & Verified
+- Added `backend/vitest.config.ts` with `@shared` path alias.
+- Fixed TypeScript narrowing in `frontend/src/lib/supabase.ts`.
+- Fixed `maxOverseasPlayingXI` fixture value in `backend/src/__tests__/auctionEngine.test.ts`.
+- Verified `backend` typecheck (0 errors), `vitest` (5/5 files, 14/14 tests passing), and `frontend` production build (`tsc -b && vite build`, 0 errors).
+
 ## [0.7.0-dev] - 2026-12-27 (Phases 6 & 7: Live Auction & Intelligent AI — Pending Build/Test)
 ### Added
 - `shared/src/auction.ts` with 12-set order, increment ladder, custom fallback base price helper, and snapshot types.
