@@ -279,7 +279,12 @@ export function SeasonHubScreen() {
       )}
 
       {selectedMatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedMatch.teamA} vs ${selectedMatch.teamB} scorecard`}
+        >
           <div className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/15 bg-stadium-900 p-6 shadow-2xl">
             <button
               type="button"
@@ -333,6 +338,45 @@ export function SeasonHubScreen() {
                       </div>
                     ))}
                 </div>
+
+                {inn.bowlingCard.length > 0 && (
+                  <div className="mt-3 border-t border-white/10 pt-3">
+                    <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      Bowling Figures (O &middot; R &middot; W)
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {inn.bowlingCard.map((bw) => (
+                        <div
+                          key={bw.externalRef}
+                          className="flex justify-between rounded-lg bg-sky-500/[0.06] px-3 py-1.5 text-xs"
+                        >
+                          <span className="truncate text-slate-200">{bw.name}</span>
+                          <span className="ml-2 shrink-0 font-mono text-sky-300">
+                            {oversText(bw.legalBalls)}-{bw.runsConceded}-{bw.wickets}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {inn.deliveries.length > 0 && (
+                  <div className="mt-3 border-t border-white/10 pt-3">
+                    <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      Recent Ball-by-Ball Commentary
+                    </div>
+                    <div className="max-h-36 space-y-1 overflow-y-auto pr-1 text-[11px] text-slate-300">
+                      {inn.deliveries.slice(-8).reverse().map((d) => (
+                        <div key={d.sequenceNo} className="rounded bg-white/[0.02] px-2.5 py-1">
+                          <span className="mr-2 font-mono text-gold-300">
+                            {d.overNumber}.{d.ballInOver}
+                          </span>
+                          {d.commentary}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
           </div>

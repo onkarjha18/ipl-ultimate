@@ -18,6 +18,11 @@ This file is updated at the end of every phase and milestone so you always know 
 
 ## Session Summary
 
+### 2026-12-27 — Live Browser E2E QA & UI Polish (`v1.0.1`)
+- Verified all **8 live flows** end-to-end against `localhost:5173` + `localhost:4000` with **zero console errors**:
+  - Welcome screen (10 franchises) -> Players (`195 Live Backend Pool`, `42 Indian Uncapped`, profile provenance modal) -> Local Preview Register -> Live Socket.IO room (`Live Sync` badge) -> Team Selection (`CSK` human + `9 AI`) -> Quick Demo Live Auction (`CSK` bid -> `RCB` AI bid -> `SOLD`) -> 5-Over Full Season Sim (Champion, Orange/Purple Cap, MVP, NRR table, Playoffs, Final scorecard) -> 3D Match `Live Backend Bundle` JSON.
+- Fixed all 4 UI polish issues found during QA (navbar overflow/wrapping, stale Phase 6 message, scorecard bowling figures + commentary + dialog ARIA, copy button ARIA).
+
 ### 2026-12-27 — Phases 11–15 Built, Verified & Released (`v1.0.0-alpha`)
 - **Godot 4 (`godot-game/`):** `project.godot`, `scenes/MatchStadium.tscn`, `MatchConfigLoader.gd`, `BallPhysics.gd`, `CricketMatchController.gd`, `MultiplayerMatchClient.gd`, `ANDROID_EXPORT.md`.
 - **Blender Guide (`assets-src/`):** `README_BLENDER_PIPELINE.md`.

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "7e54ae25-89b2-4fde-97e6-11495105ea19",
+    "roomCode": "IPL9P66",
+    "name": "Friends Mega Auction",
+    "seasonLabel": "2027 Custom",
+    "hostUserId": "caaacb69-d0ed-45e4-80de-6f3ebbda75c6",
+    "isPrivate": true,
+    "passwordSalt": null,
+    "passwordHash": null,
+    "status": "auction_live",
+    "teamsLocked": true,
+    "rules": {
+      "label": "Custom Game Rules (Default)",
+      "isOfficialRules": false,
+      "startingPurseLakhs": 12000,
+      "minSquadSize": 18,
+      "maxSquadSize": 25,
+      "maxOverseasSquad": 8,
+      "maxOverseasPlayingXI": 4,
+      "bidTimerSeconds": 15,
+      "reconnectTimeoutSeconds": 60,
+      "enableRetention": false,
+      "enableRtm": false,
+      "enableUnsoldRounds": true,
+      "basePriceTiersLakhs": [
+        30,
+        40,
+        50,
+        75,
+        100,
+        125,
+        150,
+        200
+      ]
+    },
+    "participants": [
+      {
+        "userId": "caaacb69-d0ed-45e4-80de-6f3ebbda75c6",
+        "displayName": "Onkar",
+        "isHost": true,
+        "isReady": true,
+        "connectionStatus": "disconnected",
+        "selectedTeamCode": "CSK",
+        "lastSeenAt": "2026-12-27T17:05:43.082Z",
+        "reconnectDeadlineAt": "2026-12-27T17:06:43.082Z"
+      }
+    ],
+    "teams": [
+      {
+        "teamId": 1,
+        "teamCode": "CSK",
+        "ownershipType": "human",
+        "ownerUserId": "caaacb69-d0ed-45e4-80de-6f3ebbda75c6",
+        "ownerDisplayName": "Onkar",
+        "activeController": "human",
+        "aiStrategy": null,
+        "aiManagerName": null,
+        "isLocked": true
+      },
+      {
+        "teamId": 2,
+        "teamCode": "MI",
+        "ownershipType": "ai",
+        "ownerUserId": null,
+        "ownerDisplayName": null,
+        "activeController": "ai",
+        "aiStrategy": "balanced",
+        "aiManagerName": "MI AI (Balanced Strategist)",
+        "isLocked": true
+      },
+      {
+        "teamId": 3,
+        "teamCode": "RCB",
+        "ownershipType": "ai",
+        "ownerUserId": null,
+        "ownerDisplayName": null,
+        "activeController": "ai",
+        "aiStrategy": "aggressive",
+        "aiManagerName": "RCB AI (Aggressive Bidder)",
+        "isLocked": true
+      },
+      {
+        "teamId": 4,
+        "teamCode": "KKR",
+        "ownershipType": "ai",
+        "ownerUserId": null,
+        "ownerDisplayName": null,
+        "activeController": "ai",
+        "aiStrategy": "budget_conscious",
+        "aiManagerName": "KKR AI (Budget Tactician)",
+        "isLocked": true
+      },
+      {
+        "teamId": 5,
+        "teamCode": "SRH",
+        "ownershipType": "ai",
+        "ownerUserId": null,
+        "ownerDisplayName": null,
+        "activeController": "ai",
+        "aiStrategy": "bowling_focused",
+        "aiManagerName": "SRH AI (Bowling Specialist)",
+        "isLocked": true
+      },
+      {
+        "teamId": 6,
+        "teamCode": "RR",
+        "ownershipType": "ai",
+        "ownerUserId": null,
+        "ownerDisplayName": null,
+        "activeController": "ai",
+        "aiStrategy": "batting_focused",
+        "aiManagerName": "RR AI (Batting Specialist)",
+        "isLocked": true
+      },
+      {
+        "teamId": 7,
+        "teamCode": "DC",
+        "ownershipType": "ai",
+        "ownerUserId": null,
+        "ownerDisplayName": null,
+        "activeController": "ai",
+        "aiStrategy": "balanced",
+        "aiManagerName": "DC AI (Balanced Strategist)",
+        "isLocked": true
+      },
+      {
+        "teamId": 8,
+        "teamCode": "PBKS",
+        "ownershipType": "ai",
+        "ownerUserId": null,
+        "ownerDisplayName": null,
+        "activeController": "ai",
+        "aiStrategy": "aggressive",
+        "aiManagerName": "PBKS AI (Aggressive Bidder)",
+        "isLocked": true
+      },
+      {
+        "teamId": 9,
+        "teamCode": "GT",
+        "ownershipType": "ai",
+        "ownerUserId": null,
+        "ownerDisplayName": null,
+        "activeController": "ai",
+        "aiStrategy": "budget_conscious",
+        "aiManagerName": "GT AI (Budget Tactician)",
+        "isLocked": true
+      },
+      {
+        "teamId": 10,
+        "teamCode": "LSG",
+        "ownershipType": "ai",
+        "ownerUserId": null,
+        "ownerDisplayName": null,
+        "activeController": "ai",
+        "aiStrategy": "bowling_focused",
+        "aiManagerName": "LSG AI (Bowling Specialist)",
+        "isLocked": true
+      }
+    ],
+    "createdAt": "2026-12-27T17:03:38.682Z",
+    "updatedAt": "2026-12-27T17:05:43.082Z"
+  }
+]

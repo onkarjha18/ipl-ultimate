@@ -123,7 +123,13 @@ export function Match3DLaunchScreen() {
             <div className="font-semibold text-white">Launch Command (Godot 4.3+)</div>
             <div className="mt-2 flex items-center justify-between rounded-xl bg-black/50 px-3 py-2 font-mono text-[11px] text-gold-300">
               <span>godot --path &quot;./godot-game&quot;</span>
-              <button type="button" onClick={handleCopy} className="text-slate-300 hover:text-white">
+              <button
+                type="button"
+                onClick={handleCopy}
+                aria-label="Copy Godot launch command"
+                title="Copy launch command"
+                className="text-slate-300 hover:text-white"
+              >
                 {copied ? <Check className="h-4 w-4 text-emerald-300" /> : <Copy className="h-4 w-4" />}
               </button>
             </div>

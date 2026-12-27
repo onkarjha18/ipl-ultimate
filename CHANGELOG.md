@@ -2,6 +2,14 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [1.0.1] - 2026-12-27 (Live E2E Browser QA & UI Polish)
+### Fixed
+- Fixed top navbar horizontal overflow/wrapping on laptop & tablet widths (`Navbar.tsx`).
+- Updated stale `"Live Auction unlocks in Phase 6!"` copy in `TeamSelectionPanel.tsx`.
+- Added `role="dialog"`, bowling figures (`O-R-W`), and recent ball-by-ball commentary inside the match scorecard modal (`SeasonHubScreen.tsx`).
+- Added accessible `aria-label` to the Godot launch copy button (`Match3DLaunchScreen.tsx`).
+- Verified all 8 end-to-end flows live in browser (`localhost:5173` <-> `localhost:4000`) with **0 console errors**.
+
 ## [1.0.0-alpha] - 2026-12-27 (Phases 11–15: Godot 4 3D Prototype, Bridge, Smoke Test & Release)
 ### Added
 - Godot 4.3 project (`godot-game/`): `project.godot`, `scenes/MatchStadium.tscn`, `MatchConfigLoader.gd`, `BallPhysics.gd`, `CricketMatchController.gd`, `MultiplayerMatchClient.gd`, and `ANDROID_EXPORT.md`.
