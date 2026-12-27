@@ -45,15 +45,8 @@ function getOfflinePlayers(seasonId: string): PlayerRecord[] {
   }));
 }
 
-const hasRemoteBackendUrl = Boolean(
-  import.meta.env.VITE_API_URL?.trim() &&
-    !import.meta.env.VITE_API_URL.includes('localhost')
-);
-
 function shouldTryLocalBackend(): boolean {
-  if (hasRemoteBackendUrl) return true;
-  if (typeof window === 'undefined') return true;
-  return window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  return Boolean(API_BASE_URL);
 }
 
 export async function fetchSeasonsWithFallback(): Promise<{

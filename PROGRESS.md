@@ -5,15 +5,11 @@ This file is updated at the end of every phase and milestone so you always know 
 ---
 
 ## Current Phase
-- **Phases 1–15 Core Build + Live Supabase DB + Vercel Project Setup (`v1.0.2`)!**
-  - **Local Verification (Node.js 22 LTS):** `backend` `tsc --noEmit` (**0 errors**), `vitest run` (**8/8 files, 20/20 tests passed**), `frontend` `tsc -b && vite build` (**0 errors**, 972ms with live Supabase publishable config).
-  - **Live Supabase Postgres 17 (`xiykwrmrkbjwbcgrxqrs`):** **23 tables created**, RLS enabled on ALL 23 tables, security advisors **0 errors / 0 warnings**, seeded **10 teams**, **5 AI strategies**, **3 isolated seasons**, **195 real players**, **585 `season_players` rows**.
-  - **Vercel Project (`ipl-ultimate`, team `onkar-2bfd`):** Created with public `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` (publishable key) + `frontend/vercel.json`.
-  - **GitHub Repository:** https://github.com/onkarjha18/ipl-ultimate
-  - **Remaining user-only actions:**
-    1. In **Vercel Dashboard**, connect GitHub login once (`Account Settings → Authentication → GitHub`) and link `onkarjha18/ipl-ultimate` with Root Directory **`frontend`** so Vercel auto-deploys the full SPA on every push.
-    2. Install **Godot 4.3+** & **Blender** locally to open `godot-game/project.godot`, model original `.glb` rigs, and export native Android APK/AAB.
-    3. Host the Node.js + Socket.IO `backend/` (e.g., Render / Railway / Fly.io) with `SUPABASE_SERVICE_ROLE_KEY` and set `VITE_API_URL` / `VITE_SOCKET_URL` on Vercel!
+- **ALL 3 CLOUD SERVICES LIVE & CONNECTED (`v1.2.0`)!**
+  - **Vercel Frontend:** https://ipl-ultimate-sigma.vercel.app/ *(auto-deploys on push to `main`)*
+  - **Render Backend (Express + Socket.IO):** https://ipl-ultimate-backend.onrender.com *(verified `/api/health` `authMode: "supabase"`, `totalFranchises: 10`, CORS exact match)*
+  - **Supabase Postgres 17 + Auth:** `https://xiykwrmrkbjwbcgrxqrs.supabase.co` *(23 tables, RLS on all 23, 0 warnings, 10 franchises, 5 AI strategies, 3 seasons, 195 players, 585 season rows)*
+  - **GitHub:** https://github.com/onkarjha18/ipl-ultimate
 
 ---
 

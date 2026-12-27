@@ -1,12 +1,9 @@
 import { io, type Socket } from 'socket.io-client';
 import type { ManagerProfile } from '../context/AuthContext';
-import { API_BASE_URL } from './api';
+import { PUBLIC_SOCKET_URL } from './publicConfig';
 import { isSupabaseConfigured, supabase } from './supabase';
 
-const SOCKET_URL = (import.meta.env.VITE_SOCKET_URL?.trim() || API_BASE_URL).replace(
-  /\/$/,
-  ''
-);
+const SOCKET_URL = PUBLIC_SOCKET_URL;
 
 export async function createRoomSocket(user: ManagerProfile): Promise<Socket> {
   let auth: Record<string, string> = {

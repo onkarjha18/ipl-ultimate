@@ -11,30 +11,6 @@ export function Match3DLaunchScreen() {
 
   async function loadBundle() {
     setStatus('loading');
-    const canTryBackend =
-      Boolean(import.meta.env.VITE_API_URL?.trim() && !import.meta.env.VITE_API_URL.includes('localhost')) ||
-      window.location.hostname === 'localhost' ||
-      window.location.hostname === '127.0.0.1';
-    if (!canTryBackend) {
-      setBundleJson(
-        JSON.stringify(
-          {
-            matchId: 'offline-prototype-1over',
-            mode: 'manual_3d',
-            oversPerInnings: overs,
-            venue: { name: 'Original Floodlit Stadium', pitchType: pitch },
-            teams: {
-              home: { code: 'CSK', name: 'Chennai Super Kings', primaryColor: '#F9CD05' },
-              away: { code: 'MI', name: 'Mumbai Indians', primaryColor: '#004BA0' },
-            },
-          },
-          null,
-          2
-        )
-      );
-      setStatus('offline');
-      return;
-    }
     try {
       const res = await fetch(`${API_BASE_URL}/api/matches/demo/godot-bundle?overs=${overs}&pitch=${pitch}`);
       if (!res.ok) throw new Error('Backend unavailable');

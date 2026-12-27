@@ -1,16 +1,14 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+import { PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_URL } from './publicConfig';
 
 function isConfiguredValue(value: string | undefined): value is string {
   return Boolean(value && !value.includes('YOUR_'));
 }
 
 export const isSupabaseConfigured =
-  isConfiguredValue(supabaseUrl) && isConfiguredValue(supabaseAnonKey);
+  isConfiguredValue(PUBLIC_SUPABASE_URL) && isConfiguredValue(PUBLIC_SUPABASE_ANON_KEY);
 
 export const supabase: SupabaseClient | null =
-  isConfiguredValue(supabaseUrl) && isConfiguredValue(supabaseAnonKey)
-    ? createClient(supabaseUrl, supabaseAnonKey)
+  isConfiguredValue(PUBLIC_SUPABASE_URL) && isConfiguredValue(PUBLIC_SUPABASE_ANON_KEY)
+    ? createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY)
     : null;

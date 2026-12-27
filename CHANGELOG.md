@@ -2,6 +2,12 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [1.2.0] - 2026-12-28 (Full Live Cloud Integration: Vercel ↔ Render ↔ Supabase)
+### Added & Verified
+- Created `frontend/src/lib/publicConfig.ts` wiring safe public production defaults (`https://ipl-ultimate-backend.onrender.com`, `https://xiykwrmrkbjwbcgrxqrs.supabase.co`, publishable anon key) while respecting `VITE_*` overrides.
+- Connected `api.ts`, `socket.ts`, `supabase.ts`, `playerApi.ts`, `Match3DLaunchScreen.tsx`, and `SettingsScreen.tsx` seamlessly to the live cloud stack.
+- Verified live Render `/api/health` (`authMode: "supabase"`, `totalFranchises: 10`), `/api/matches/demo/godot-bundle` (`HTTP 200`), and exact CORS allow-origin for `https://ipl-ultimate-sigma.vercel.app`.
+
 ## [1.1.1] - 2026-12-27 (Live Production CORS Fix for `ipl-ultimate-sigma.vercel.app`)
 ### Fixed
 - Skipped calling `http://localhost:4000` from HTTPS production builds when `VITE_API_URL` is unset (`playerApi.ts`, `Match3DLaunchScreen.tsx`), eliminating the CORS console error and connecting immediately to Supabase Postgres.

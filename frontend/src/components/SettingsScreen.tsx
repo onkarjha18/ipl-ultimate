@@ -1,6 +1,7 @@
 import { DEFAULT_CUSTOM_AUCTION_RULES } from '@shared';
 import { CheckCircle2, RotateCcw, Save } from 'lucide-react';
 import { useState } from 'react';
+import { API_BASE_URL } from '../lib/api';
 import { isSupabaseConfigured } from '../lib/supabase';
 
 interface UserPreferences {
@@ -69,8 +70,8 @@ export function SettingsScreen() {
           </div>
           <div className="flex items-center justify-between rounded-xl border border-white/10 bg-stadium-950/60 px-4 py-3">
             <span className="text-slate-300">Multiplayer Socket.IO Server</span>
-            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-slate-300">
-              Built in Phase 3
+            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+              {API_BASE_URL}
             </span>
           </div>
           <div className="flex items-center justify-between rounded-xl border border-white/10 bg-stadium-950/60 px-4 py-3">

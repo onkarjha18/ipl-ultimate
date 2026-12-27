@@ -5,11 +5,10 @@ import type {
   RoomSnapshot,
 } from '@shared';
 import type { ManagerProfile } from '../context/AuthContext';
+import { PUBLIC_API_URL } from './publicConfig';
 import { isSupabaseConfigured, supabase } from './supabase';
 
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL?.trim() || 'http://localhost:4000'
-).replace(/\/$/, '');
+export const API_BASE_URL = PUBLIC_API_URL;
 
 async function buildAuthHeaders(user: ManagerProfile): Promise<Record<string, string>> {
   const headers: Record<string, string> = {
