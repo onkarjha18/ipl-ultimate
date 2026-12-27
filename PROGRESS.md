@@ -1,0 +1,35 @@
+# Project Progress Log
+
+This file is updated at the end of every phase and milestone so you always know exactly where **IPL Ultimate** stands.
+
+---
+
+## Current Phase
+- **Phase 1: Project Architecture, Setup & Documentation** — **Complete!**
+- **Phase 2: Website Homepage, Login & Dashboard** — **Code Written (Awaiting Node.js & Git to Build, Test & Push)**
+- **Next:** Install Node.js LTS & Git, connect your GitHub repo link, run `npm install` + `npm run build`, verify Phase 2 in the browser, push to GitHub, then move to **Phase 3: Private Rooms & Multiplayer Lobby**.
+
+---
+
+## Session Summary
+
+### 2026-12-27 — Phase 2 Source Files Created
+- **What we built:**
+  - `shared/` package with exact **10 IPL franchises** (`CSK`, `MI`, `RCB`, `KKR`, `SRH`, `RR`, `DC`, `PBKS`, `GT`, `LSG`), colors, taglines, original placeholder flag, `getAiTeamCount()`, configurable `DEFAULT_CUSTOM_AUCTION_RULES`, and 12 auction set labels.
+  - `frontend/` React 18 + TypeScript + Vite + Tailwind CSS app featuring:
+    - `WelcomeScreen` (dark sports-game theme, 10-franchise strip)
+    - `AuthScreen` (Login & Register; real Supabase Auth when keys are set, clearly labelled Local Preview Mode without storing passwords when not set)
+    - `DashboardScreen` (stats cards + honest roadmap preview — zero dead buttons)
+    - `FranchisesScreen` (all 10 original geometric SVG crests + interactive 1–10 Human vs AI slider)
+    - `SettingsScreen` (persistent local preferences + live Supabase/server/Godot connection status)
+    - `Navbar` (responsive mobile + desktop navigation)
+- **Not yet tested:** `node`, `npm`, and `git` are not installed on this Mac yet, so `npm install`, `tsc`, `vite build`, and live browser tests have **not** been run yet. Phase 2 stays marked in-progress until tested!
+
+### 2026-12-27 — Phase 1 Completed (Docs & Skeleton)
+- **What we built:**
+  - Checked workspace and local dev tools (`node`, `npm`, `git`, `godot`, `blender` not yet installed in standard PATH).
+  - Created clean monorepo folder skeleton: `frontend/`, `backend/`, `database/migrations/`, `database/seeds/`, `database/templates/`, `shared/`, `godot-game/`, `assets-src/`.
+  - Added `.gitignore` and safe `.env.example` templates (zero secrets stored).
+  - Authored all **13 required documentation files**: `README.md`, `PROJECT_ARCHITECTURE.md`, `ROADMAP.md`, `TASKS.md`, `DATABASE_SCHEMA.md`, `GAME_RULES.md`, `AI_MANAGER.md`, `API_DOCUMENTATION.md`, `PLAYER_DATABASE.md`, `MULTIPLAYER_ARCHITECTURE.md`, `GODOT_INTEGRATION.md`, `PROGRESS.md`, `CHANGELOG.md`.
+- **Tests run:** Verified directory layout and presence of all 13 documentation files. (No application code exists yet in Phase 1 — code tests begin in Phase 2/3.)
+- **Action needed from user before Phase 2:** Install **Git** (Xcode Command Line Tools) and **Node.js LTS (20+)**. Godot 4 & Blender are not needed until Phase 11.

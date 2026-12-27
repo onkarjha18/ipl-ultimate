@@ -1,0 +1,126 @@
+# Tasks Checklist
+
+Legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending
+
+---
+
+## Phase 1: Project Architecture, Setup & Documentation
+- [x] Inspect workspace and check installed tools (Node.js, npm, Git, Godot 4, Blender)
+- [x] Create monorepo folder skeleton (`frontend/`, `backend/`, `database/`, `shared/`, `godot-game/`, `assets-src/`)
+- [x] Create `.gitignore` and safe `.env.example` templates
+- [x] Create `README.md`
+- [x] Create `PROJECT_ARCHITECTURE.md`
+- [x] Create `ROADMAP.md`
+- [x] Create `TASKS.md`
+- [x] Create `DATABASE_SCHEMA.md`
+- [x] Create `GAME_RULES.md`
+- [x] Create `AI_MANAGER.md`
+- [x] Create `API_DOCUMENTATION.md`
+- [x] Create `PLAYER_DATABASE.md`
+- [x] Create `MULTIPLAYER_ARCHITECTURE.md`
+- [x] Create `GODOT_INTEGRATION.md`
+- [x] Create `PROGRESS.md`
+- [x] Create `CHANGELOG.md`
+- [ ] User installs prerequisites (Git, Node.js LTS) before starting Phase 2
+
+## Phase 2: Website Homepage, Login & Dashboard
+- [/] Initialize React + TypeScript + Vite + Tailwind CSS in `frontend/` *(source files created; awaiting Node.js to run `npm install` & build)*
+- [x] Initialize `shared/` TypeScript types (10 franchises, colors, core constants)
+- [x] Build dark sports-game design system & responsive layout
+- [x] Build Welcome screen (original placeholder branding)
+- [x] Build Login & Registration screens (Supabase Auth integration + clearly labelled Local Preview Mode)
+- [x] Build Main Dashboard screen (navigation to all active flows — zero dead buttons)
+- [x] Build Interactive 10-Franchises Preview screen (with live 1–10 Human vs AI slider)
+- [x] Build Settings screen (persistent preferences + connection status)
+- [ ] Run `npm install`, `typecheck`, `build`, and test navigation once Node.js is installed
+
+## Phase 3: Private Rooms & Multiplayer Lobby
+- [ ] Initialize Node.js + TypeScript + Express + Socket.IO in `backend/`
+- [ ] Configure Zod validation, CORS, structured logging, and error handling
+- [ ] Implement Create Room (unique code generator e.g. `IPL2027`)
+- [ ] Implement Join Room (code + authorization check)
+- [ ] Implement Multiplayer Lobby screen & real-time participant sync
+- [ ] Implement Host controls & session persistence
+- [ ] Write automated tests for room access control & multi-client sync
+
+## Phase 4: 10-Team Selection & AI Assignment
+- [ ] Build Team Selection screen showing all 10 franchises (Human / AI / Available)
+- [ ] Implement atomic team pick/change on backend (prevent duplicate ownership)
+- [ ] Implement Ready toggle for connected human managers
+- [ ] Implement Host Lock Team Selection -> auto-assign remaining teams to AI (always 10 total)
+- [ ] Verify 1 human = 9 AI up to 10 humans = 0 AI
+- [ ] Write automated tests for team selection, duplicate prevention, and AI assignment
+
+## Phase 5: Real Player Database & Player Profiles
+- [ ] Set up PostgreSQL / Supabase migrations for all tables in `DATABASE_SCHEMA.md`
+- [ ] Implement Season Management (2025, 2026, 2027, custom future seasons)
+- [ ] Build CSV/JSON bulk import pipeline with duplicate detection & provenance tracking
+- [ ] Populate clearly labelled verified/sample seed dataset covering Indian Capped, Indian Uncapped, Overseas Capped, and Overseas Uncapped players
+- [ ] Build 17 advanced player filters & search
+- [ ] Build premium Player Profile screen (stats, caps, source, last verified date)
+- [ ] Write automated tests for import validation, duplicate checks, and season isolation
+
+## Phase 6: Live Auction & Bidding
+- [ ] Build Auction Waiting Room & customizable 12-set auction order
+- [ ] Build configurable Auction Rules panel (purse, squad min/max, overseas limit, increments, retention/RTM)
+- [ ] Build server-authoritative auction state machine (intro, countdown, bid, sold, unsold, accelerated, re-round)
+- [ ] Build Live Auction screen (auctioneer stage, bids, purses, history, squad drawer)
+- [ ] Enforce server-side anti-cheat (no duplicates, overspending, overseas violations, unavailable players)
+- [ ] Write automated tests for every auction rule and edge case
+
+## Phase 7: Intelligent AI Auction Managers
+- [ ] Implement AI personalities (Aggressive, Budget-conscious, Balanced, Bowling-focused, Batting-focused)
+- [ ] Implement 9-step AI bidding evaluation algorithm
+- [ ] Implement disconnect detection, configurable reconnect timer, temporary AI takeover, and safe human reclaim
+- [ ] Ensure single-authority control (never simultaneous human + AI)
+- [ ] Write automated tests for AI strategy, budget pacing, and disconnect takeover
+
+## Phase 8: Squad Management & Playing XI
+- [ ] Build Team Management dashboard (strength ratings, Indian/overseas split, purse, comparison)
+- [ ] Build Playing XI selector (substitutes, captain, WK, batting order, bowling rotation, fielding strategy)
+- [ ] Implement AI automatic Playing XI and tactic selection
+- [ ] Write automated tests for squad & Playing XI validity
+
+## Phase 9: Tournament Fixtures & Points Table
+- [ ] Build configurable 10-team league fixture generator
+- [ ] Build Fixtures screen & scheduling view
+- [ ] Build Points Table with accurate Net Run Rate (NRR)
+- [ ] Build Orange Cap, Purple Cap, and MVP leaderboards
+- [ ] Build Playoff bracket (Qualifier 1, Eliminator, Qualifier 2, Final, Champion)
+- [ ] Write automated tests for points, NRR tiebreakers, and playoff progression
+
+## Phase 10: Cricket Simulation Engine
+- [ ] Implement ball-by-ball engine (legal balls, 0-6 runs, 4s, 6s, wides, no-balls, byes, leg-byes, wickets, run-outs, catches)
+- [ ] Implement innings, overs, target, required run rate, and match results
+- [ ] Build tactical AI match decision-maker
+- [ ] Build Automatic Simulation Mode & full ball-by-ball scorecard UI
+- [ ] Write automated tests for cricket rules, extras, wickets, and edge cases
+
+## Phase 11: Godot 4 3D Cricket Prototype
+- [ ] Set up Godot 4 project in `godot-game/` and Blender pipeline in `assets-src/`
+- [ ] Create original stadium, pitch, stands, floodlights, scoreboard, and placeholder players
+- [ ] Build playable **1-over prototype** (basic delivery, shot, scoring, scoreboard)
+- [ ] Connect match config loading from backend JSON
+
+## Phase 12: Batting, Bowling & Fielding Gameplay
+- [ ] Implement batting controls (shot selection, timing, power, direction, defensive/lofted, running)
+- [ ] Implement bowling controls (fast, spin, swing, seam, line/length, pace variation)
+- [ ] Implement fielding (catching, diving, throwing, run-outs, wicketkeeping, boundary fielding)
+- [ ] Implement cameras, replays, commentary hooks, player intros, celebrations, highlights
+- [ ] Scale gameplay: 1 over -> 2 innings -> 5 overs -> full T20
+
+## Phase 13: Multiplayer 3D Cricket Matches
+- [ ] Implement shared match room & WebSocket bridge between Godot 4 and backend
+- [ ] Enforce server-authoritative match state and scoring
+- [ ] Handle disconnect/reconnect and synchronized scoreboards
+
+## Phase 14: Integration, Optimisation & Android Support
+- [ ] Complete seamless web -> 3D match integration layer
+- [ ] Optimize web bundle, mobile touch UI, and Godot 3D performance
+- [ ] Configure & document Godot Android native export (APK/AAB) and responsive web/PWA setup
+
+## Phase 15: Final Testing & Deployment
+- [ ] Run complete automated test suite & fix all issues
+- [ ] Perform multi-browser multiplayer testing (simulating multiple friends)
+- [ ] Security audit (keys, auth, RLS, rate limiting, validation)
+- [ ] Deploy frontend, backend, database migrations, and publish release notes

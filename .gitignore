@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER commit real keys!)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# IDE & Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs & Testing
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+coverage/
+.nyc_output/
+
+# Godot 4 generated cache & exports
+godot-game/.godot/
+godot-game/.import/
+godot-game/export/
+*.translation
+
+# Blender temporary backups
+assets-src/*.blend1
+assets-src/*.blend2
+
+# Local database dumps
+*.sqlite
+*.db
+database/local-dumps/
