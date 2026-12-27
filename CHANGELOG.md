@@ -2,6 +2,13 @@
 
 All notable changes to **IPL Ultimate** will be documented in this file.
 
+## [1.0.2] - 2026-12-27 (Live Supabase Schema & Seed + Vercel Project Setup)
+### Added & Verified
+- Applied hardened `001_initial_schema.sql` (23 tables, RLS enabled on all 23, `TO anon, authenticated` reference policies) to live Supabase Postgres 17 (`xiykwrmrkbjwbcgrxqrs`).
+- Seeded 10 franchises, 5 AI strategies, 3 seasons, 195 real capped/uncapped cricketers, and 585 `season_players` rows (`database/seeds/001_seed_supabase.sql`).
+- Verified Supabase security advisors (0 errors / 0 warnings).
+- Created Vercel project `ipl-ultimate` with public Supabase publishable env vars and added `frontend/vercel.json`.
+
 ## [1.0.1] - 2026-12-27 (Live E2E Browser QA & UI Polish)
 ### Fixed
 - Fixed top navbar horizontal overflow/wrapping on laptop & tablet widths (`Navbar.tsx`).

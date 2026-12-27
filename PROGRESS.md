@@ -5,18 +5,26 @@ This file is updated at the end of every phase and milestone so you always know 
 ---
 
 ## Current Phase
-- **Phases 1–15 Core Build Complete (`v1.0.0-alpha`)!**
-  - **Verified with Node.js 22 LTS:** `backend` `tsc --noEmit` (**0 errors**), `vitest run` (**8/8 test files, 20/20 tests passed**, including live HTTP smoke test), `frontend` `tsc -b && vite build` (**0 errors**, 867ms).
+- **Phases 1–15 Core Build + Live Supabase DB + Vercel Project Setup (`v1.0.2`)!**
+  - **Local Verification (Node.js 22 LTS):** `backend` `tsc --noEmit` (**0 errors**), `vitest run` (**8/8 files, 20/20 tests passed**), `frontend` `tsc -b && vite build` (**0 errors**, 972ms with live Supabase publishable config).
+  - **Live Supabase Postgres 17 (`xiykwrmrkbjwbcgrxqrs`):** **23 tables created**, RLS enabled on ALL 23 tables, security advisors **0 errors / 0 warnings**, seeded **10 teams**, **5 AI strategies**, **3 isolated seasons**, **195 real players**, **585 `season_players` rows**.
+  - **Vercel Project (`ipl-ultimate`, team `onkar-2bfd`):** Created with public `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` (publishable key) + `frontend/vercel.json`.
   - **GitHub Repository:** https://github.com/onkarjha18/ipl-ultimate
-  - **Remaining external-tool steps (cannot be executed inside this environment):**
-    1. Open `godot-game/project.godot` in **Godot 4.3+** (and model custom `.glb` assets in **Blender** using `assets-src/README_BLENDER_PIPELINE.md`).
-    2. Connect a live **Supabase** project and run `database/migrations/001_initial_schema.sql`.
-    3. Export & test native **Android APK/AAB** following `godot-game/ANDROID_EXPORT.md`.
-    4. Deploy frontend & backend to cloud hosting and run multi-browser live E2E checks.
+  - **Remaining user-only actions:**
+    1. In **Vercel Dashboard**, connect GitHub login once (`Account Settings → Authentication → GitHub`) and link `onkarjha18/ipl-ultimate` with Root Directory **`frontend`** so Vercel auto-deploys the full SPA on every push.
+    2. Install **Godot 4.3+** & **Blender** locally to open `godot-game/project.godot`, model original `.glb` rigs, and export native Android APK/AAB.
+    3. Host the Node.js + Socket.IO `backend/` (e.g., Render / Railway / Fly.io) with `SUPABASE_SERVICE_ROLE_KEY` and set `VITE_API_URL` / `VITE_SOCKET_URL` on Vercel!
 
 ---
 
 ## Session Summary
+
+### 2026-12-27 — Live Supabase Migration, Seed & Vercel Project Config (`v1.0.2`)
+- Hardened `database/migrations/001_initial_schema.sql` (`DROP POLICY IF EXISTS`, RLS enabled on all **23** public tables, explicit `TO anon, authenticated` read policies on 6 reference tables).
+- Applied migration and seeded live Supabase project `xiykwrmrkbjwbcgrxqrs` (`teams`: 10, `ai_strategies`: 5, `auction_seasons`: 3, `players`: 195, `season_players`: 585 across 4 cap statuses).
+- Checked Supabase Security Advisors (`get_advisors`): **0 errors / 0 warnings** (17 private/write tables correctly locked down with RLS + no client policy).
+- Created Vercel project `ipl-ultimate` (`prj_3YCer65bQBqiYrB9PlN1nah80kpu`) with safe public Vite env vars and added `frontend/vercel.json`.
+- Created local `frontend/.env.local` (gitignored) and rebuilt `frontend/dist/` cleanly (`0 errors`).
 
 ### 2026-12-27 — Live Browser E2E QA & UI Polish (`v1.0.1`)
 - Verified all **8 live flows** end-to-end against `localhost:5173` + `localhost:4000` with **zero console errors**:

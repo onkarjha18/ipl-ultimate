@@ -348,17 +348,52 @@ CREATE TABLE IF NOT EXISTS player_awards (
   notes TEXT
 );
 
--- Enable Row-Level Security (all writes go strictly through backend service_role)
+-- Enable Row-Level Security on ALL public tables (all writes go strictly through backend service_role)
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE teams ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auction_seasons ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ai_strategies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE rooms ENABLE ROW LEVEL SECURITY;
 ALTER TABLE room_participants ENABLE ROW LEVEL SECURITY;
 ALTER TABLE room_teams ENABLE ROW LEVEL SECURITY;
-ALTER TABLE bids ENABLE ROW LEVEL SECURITY;
-ALTER TABLE squad_players ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ai_managers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE players ENABLE ROW LEVEL SECURITY;
 ALTER TABLE season_players ENABLE ROW LEVEL SECURITY;
+ALTER TABLE player_statistics ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auctions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auction_lots ENABLE ROW LEVEL SECURITY;
+ALTER TABLE bids ENABLE ROW LEVEL SECURITY;
+ALTER TABLE team_budgets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE squad_players ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tournament_fixtures ENABLE ROW LEVEL SECURITY;
+ALTER TABLE matches ENABLE ROW LEVEL SECURITY;
+ALTER TABLE innings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE deliveries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE scorecards ENABLE ROW LEVEL SECURITY;
+ALTER TABLE points_tables ENABLE ROW LEVEL SECURITY;
+ALTER TABLE player_awards ENABLE ROW LEVEL SECURITY;
 
 -- Public read policies for non-sensitive reference catalog
-CREATE POLICY IF NOT EXISTS "Public read verified players"
-  ON players FOR SELECT USING (true);
-CREATE POLICY IF NOT EXISTS "Public read season players"
-  ON season_players FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Public read teams" ON teams;
+CREATE POLICY "Public read teams"
+  ON teams FOR SELECT TO anon, authenticated USING (true);
+
+DROP POLICY IF EXISTS "Public read seasons" ON auction_seasons;
+CREATE POLICY "Public read seasons"
+  ON auction_seasons FOR SELECT TO anon, authenticated USING (true);
+
+DROP POLICY IF EXISTS "Public read ai strategies" ON ai_strategies;
+CREATE POLICY "Public read ai strategies"
+  ON ai_strategies FOR SELECT TO anon, authenticated USING (true);
+
+DROP POLICY IF EXISTS "Public read verified players" ON players;
+CREATE POLICY "Public read verified players"
+  ON players FOR SELECT TO anon, authenticated USING (true);
+
+DROP POLICY IF EXISTS "Public read season players" ON season_players;
+CREATE POLICY "Public read season players"
+  ON season_players FOR SELECT TO anon, authenticated USING (true);
+
+DROP POLICY IF EXISTS "Public read player statistics" ON player_statistics;
+CREATE POLICY "Public read player statistics"
+  ON player_statistics FOR SELECT TO anon, authenticated USING (true);

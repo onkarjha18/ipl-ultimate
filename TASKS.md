@@ -63,7 +63,7 @@ Legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending
 - [x] Build premium Player Profile modal (custom game ratings clearly separated from unverified real-world stats/caps + source provenance)
 - [x] Write automated Vitest tests (`playerStore.test.ts`) for all 4 segments, non-fabricated fields, season isolation, and duplicate import checks
 - [x] Automated `vitest` verification passed (`playerStore.test.ts`)
-- [ ] Run migrations against live Supabase project
+- [x] Applied migration & seeded live Supabase project `xiykwrmrkbjwbcgrxqrs` (23 tables, RLS on all 23, 195 players, 585 season rows, 0 security warnings)
 
 ## Phase 6: Live Auction & Bidding
 - [x] Build Auction Waiting Room & customizable 12-set auction order (`DEFAULT_AUCTION_SET_ORDER`)
@@ -128,5 +128,7 @@ Legend: `[x]` Done | `[/]` In Progress | `[ ]` Pending
 ## Phase 15: Final Testing & Deployment
 - [x] Run complete automated test suite (**8/8 test files, 20/20 tests passed**, including live HTTP smoke test!)
 - [x] Verify `backend` TypeScript (`0 errors`) and `frontend` production build (`0 errors`, 867ms)
-- [x] Push complete verified project (`v1.0.0-alpha`) to GitHub (`onkarjha18/ipl-ultimate`)
-- [ ] Deploy to production hosting + connect live Supabase project credentials + multi-browser E2E test
+- [x] Push complete verified project (`v1.0.2`) to GitHub (`onkarjha18/ipl-ultimate`)
+- [x] Live Supabase DB migrated, seeded & security-audited
+- [x] Vercel project `ipl-ultimate` created with public Supabase env vars & `frontend/vercel.json`
+- [ ] Connect GitHub Login Connection in Vercel Dashboard (Root Directory: `frontend`) to trigger first live cloud deploy + host Node.js/Socket.IO backend
